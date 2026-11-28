@@ -33,7 +33,7 @@ The domain menu on the site listed eight domains:
 - `any.pink`
 - `merepost.com`
 
-This project's client exports a list of nine as `TEMP_MAIL_DOMAINS`. The ninth is `chitthi.in`, which was not in the site's menu that day and whose MX record pointed at a different mail server. If you pick a domain yourself, prefer the eight above.
+This project's client exports the same eight as `TEMP_MAIL_DOMAINS`. Its list used to include a ninth, `chitthi.in`, which was not in the site's menu and whose MX record pointed at a different mail server (`mx.chitthi.in`, while the eight above use `mx.fex.plus`). It was removed after a second check on 28 November 2026.
 
 ## Mailbox lifetime and protection
 

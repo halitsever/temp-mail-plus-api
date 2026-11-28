@@ -97,7 +97,7 @@ for item in inbox.get("mail_list", []):
     delete_mail(email, item["mail_id"])
 ```
 
-The domain list here leaves out `chitthi.in`, which is in the Node.js client's list but was not offered on the tempmail.plus site on 28 November 2026.
+The domain list here matches the Node.js client's `TEMP_MAIL_DOMAINS`: the eight domains the tempmail.plus site offered on 28 November 2026.
 
 ## Differences that matter
 

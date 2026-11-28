@@ -116,7 +116,7 @@ const res = await inbox.fetchInbox();
 if (!res.success) console.error(res.error); // 'timeout of 5000ms exceeded' when it fires
 ```
 
-The client does not throw on a timeout. Like every other failure, it resolves to `{ success: false, error }` with the axios message, and logs the error with `console.error` first. The [signup test post](/blog/test-signup-email-flow) shows a polling loop where a short timeout per request keeps one slow answer from eating the whole test budget.
+The client does not throw on a timeout. Like every other failure, it resolves to `{ success: false, error }` with the axios message and logs nothing. The [signup test post](/blog/test-signup-email-flow) shows a polling loop where a short timeout per request keeps one slow answer from eating the whole test budget.
 
 ## FAQ
 

@@ -51,22 +51,28 @@ The rule that follows: build the URL yourself and run `encodeURIComponent` on ea
 
 `temp-mail-plus-api` is an unofficial client for tempmail.plus. It is not affiliated with or endorsed by Temp Mail Plus.
 
-The client builds its inbox request with a template string ([src/index.ts](https://github.com/halitsever/temp-mail-plus-api/blob/main/src/index.ts)):
+Up to version 1.1.1, the client built its inbox request with a template string ([src/index.ts](https://github.com/halitsever/temp-mail-plus-api/blob/main/src/index.ts)):
 
 ```ts
 this.httpClient.get(`/mails?email=${this.emailAddress}`)
 ```
 
-The address goes in as it is. For an address made by `TempMail.generateEmail()` that is harmless, because the random user name only uses `a-z` and `0-9`. For an address you pass in yourself, it is not. Pointed at a local test server instead of tempmail.plus, the client sent these requests:
+The address went in as it was. For an address made by `TempMail.generateEmail()` that is harmless, because the random user name only uses `a-z` and `0-9`. For an address you pass in yourself, it is not. Pointed at a local test server instead of tempmail.plus, that version sent these requests:
 
 | Address passed in | Request line | What the server parses as `email` |
 | --- | --- | --- |
 | `dev+signup@mailto.plus` | `/api/mails?email=dev+signup@mailto.plus` | `dev signup@mailto.plus` |
 | `a&b@mailto.plus` | `/api/mails?email=a&b@mailto.plus` | `a` |
 
-The plus sign is read as a space, and the ampersand starts a new parameter. Either way the server looks up a different inbox. `fetchMailById` in the same file does wrap the address in `encodeURIComponent`, and its request came out as `/api/mails/42?email=dev%2Bsignup%40mailto.plus`, which parses back to the right address.
+The plus sign is read as a space, and the ampersand starts a new parameter. Either way the server looks up a different inbox. `fetchMailById` in the same file did wrap the address in `encodeURIComponent`, and its request came out as `/api/mails/42?email=dev%2Bsignup%40mailto.plus`, which parses back to the right address.
 
-Until `fetchInbox` encodes its value, stick to generated addresses or addresses made of letters, digits, dots and hyphens.
+`fetchInbox` now does the same:
+
+```ts
+this.httpClient.get(`/mails?email=${encodeURIComponent(this.emailAddress)}`)
+```
+
+Its request for `dev+signup@mailto.plus` is `/api/mails?email=dev%2Bsignup%40mailto.plus`, and `a&b@mailto.plus` becomes `/api/mails?email=a%26b%40mailto.plus`.
 
 ## How to encode a query value correctly
 

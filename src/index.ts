@@ -7,7 +7,6 @@ export const TEMP_MAIL_DOMAINS = [
     "fexbox.org",
     "mailbox.in.ua",
     "rover.info",
-    "chitthi.in",
     "fextemp.com",
     "any.pink",
     "merepost.com"
@@ -42,7 +41,7 @@ export default class TempMailInstance {
 
     async fetchInbox(): Promise<Partial<InboxResponse>> {
         try {
-            const data = await this.httpClient.get<InboxResponse>(`/mails?email=${this.emailAddress}`);
+            const data = await this.httpClient.get<InboxResponse>(`/mails?email=${encodeURIComponent(this.emailAddress)}`);
             return { error: null, ...data, success: true };
         } catch (error) {
             return { error: errorMessage(error), success: false };

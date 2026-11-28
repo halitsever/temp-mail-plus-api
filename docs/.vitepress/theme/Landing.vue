@@ -112,7 +112,6 @@ const domains = [
   'fexbox.org',
   'mailbox.in.ua',
   'rover.info',
-  'chitthi.in',
   'fextemp.com',
   'any.pink',
   'merepost.com',
@@ -288,7 +287,7 @@ async function copyInstall() {
     </section>
 
     <section class="tm-band tm-wrap">
-      <h2>Nine domains to pick from</h2>
+      <h2>Eight domains to pick from</h2>
       <div class="tm-band-body">
         <p>
           <code>generateEmail()</code> picks one of these at random. Pass a domain as the second argument to choose it

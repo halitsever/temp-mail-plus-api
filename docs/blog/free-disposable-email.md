@@ -22,7 +22,7 @@ Every disposable address sits on a domain the service controls. The domain's MX 
 dig +short MX mailto.plus
 ```
 
-On 28 November 2026 that returned `1 mx.fex.plus.`, and so did eight of the nine domains that this project's client knows about (`TEMP_MAIL_DOMAINS` in [src/index.ts](https://github.com/halitsever/temp-mail-plus-api/blob/main/src/index.ts)). The ninth, `chitthi.in`, pointed at a different mail server.
+On 28 November 2026 that returned `1 mx.fex.plus.`, and so did all eight domains that this project's client knows about (`TEMP_MAIL_DOMAINS` in [src/index.ts](https://github.com/halitsever/temp-mail-plus-api/blob/main/src/index.ts)). The list used to have a ninth, `chitthi.in`, which pointed at a different mail server and was removed.
 
 ## Any name works
 
