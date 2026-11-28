@@ -5,7 +5,7 @@ description: "Can Gmail give you a temporary email? What plus addressing and dot
 headline: "Gmail temp mail: plus aliases, dots or a separate inbox"
 date: "2026-11-28"
 keyword: "gmail temp mail"
-faq: [{"q": "Can Gmail create a temporary email address?", "a": "Not a separate one. A plus alias such as you+shop@gmail.com is delivered to your normal inbox and never expires. Gmail has no built-in disposable address."}, {"q": "Do Gmail plus aliases hide my real address?", "a": "No. The part before the plus sign is your real username, so anyone can remove the tag and write to your main address."}, {"q": "Are dotted Gmail addresses separate inboxes?", "a": "No. Gmail Help says dots do not change a Gmail address, so every dotted version reaches the same inbox. Google Workspace accounts are the exception."}]
+faq: [{"q": "Can Gmail create a temporary email address?", "a": "Not a separate one. A plus alias such as you+shop@gmail.com is delivered to your normal inbox and never expires. Gmail has no built-in disposable address."}, {"q": "Do Gmail plus aliases hide my real address?", "a": "No. The part before the plus sign is your real username, so anyone can remove the tag and write to your main address."}, {"q": "Are dotted Gmail addresses separate inboxes?", "a": "No. Gmail Help says dots do not change a Gmail address, so every dotted version reaches the same inbox. Google Workspace accounts are the exception."}, {"q": "Is a temporary Gmail address safe?", "a": "A plus alias is as safe as your Gmail account, because the mail arrives in your own inbox behind your password, but it shows your real address. A disposable inbox on another service is not private: without a PIN, anyone who knows the address can read it."}]
 ---
 
 # Gmail temp mail: plus aliases, dots or a separate inbox
@@ -56,6 +56,12 @@ The trade-off is privacy of a different kind. Without a PIN or a private plan, a
 | Who can read it | Only you | Only you | Anyone with the address, unless protected |
 | Good for | Sorting, finding leaks | Rarely useful | One-off sign-ups, tests |
 
+## When to use which
+
+- **A Gmail plus alias** for sign-ups you want to keep, such as shops, newsletters and accounts you will log in to again. The mail stays with your real email and a filter on the tag keeps it sorted.
+- **A disposable email address** when you only need to receive emails once, such as verification codes for free trials or social media sign-ups you will not come back to. Your inbox stays clean, and depending on the service the address expires on its own.
+- **Your real email, never a disposable one,** for an important account: your bank, your work tools, or the address that recovers your other accounts. A disposable inbox can be read by anyone with the address, and once it expires a password reset has nowhere to go.
+
 ## For developers: test mail without your own account
 
 Plus addressing is handy for manual testing: sign up as `you+run42@gmail.com` and watch your inbox. In an automated test it gets harder, because the test has to log in to Gmail to read the message, which means the Gmail API and OAuth credentials for a real account.
@@ -91,6 +97,10 @@ No. The part before the plus sign is your real username, so anyone can remove th
 ### Are dotted Gmail addresses separate inboxes?
 
 No. Gmail Help says dots do not change a Gmail address, so every dotted version reaches the same inbox. Google Workspace accounts are the exception.
+
+### Is a temporary Gmail address safe?
+
+A plus alias is as safe as your Gmail account, because the mail arrives in your own inbox behind your password, but it shows your real address. A disposable inbox on another service is not private: without a PIN, anyone who knows the address can read it.
 
 ## Related posts
 
