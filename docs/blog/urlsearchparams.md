@@ -68,7 +68,7 @@ new URLSearchParams("email=dev+signup@mailto.plus").get("email");
 // 'dev signup@mailto.plus'
 ```
 
-That is correct for form data, and it is what a server does with an unencoded `+` in a query. MDN's advice is to never build URLSearchParams from interpolated strings and to use `append()` instead. The [encodeURIComponent post](/blog/encodeuricomponent) shows the same mistake in this project's own inbox request, where an address with a plus reaches the server with a space in it.
+That is correct for form data, and it is what a server does with an unencoded `+` in a query. MDN's advice is to never build URLSearchParams from interpolated strings and to use `append()` instead. The [encodeURIComponent post](/blog/encodeuricomponent) shows the same mistake in an earlier version of this project's own inbox request, where an address with a plus reached the server with a space in it.
 
 ## Compared with encodeURIComponent
 

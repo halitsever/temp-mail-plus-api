@@ -115,6 +115,5 @@ test("handles an empty inbox", async (t) => {
 - **Inboxes are public.** The client reads an inbox with nothing but the address. Anyone who knows or guesses the address can do the same. Send test data only, never real credentials or personal data.
 - **Your mail provider may refuse disposable domains.** If your app or your sending service blocks them, the mail will never arrive. Try the other entries of `TEMP_MAIL_DOMAINS` or allow the domain in your test environment.
 - **Poll gently.** The repository documents no rate limit. A two second interval and a 30 second deadline are a reasonable starting point.
-- **Failures are logged.** A failed request prints to `console.error` from inside the client, which can add noise to test output while the helper retries.
 
 For the full list of methods and fields, see the [API reference](/reference/api).

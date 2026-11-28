@@ -39,6 +39,16 @@ describe('TempMail.fetchInbox()', () => {
         assert.strictEqual(inbox.result, true);
     });
 
+    test('should URL-encode the address', async (t: TestContext) => {
+        const get = t.mock.method(HttpClient.prototype, 'get', async () => mockInboxData);
+
+        await new TempMail('dev+signup@mailto.plus').fetchInbox();
+        await new TempMail('a&b@mailto.plus').fetchInbox();
+
+        assert.strictEqual(get.mock.calls[0].arguments[0], '/mails?email=dev%2Bsignup%40mailto.plus');
+        assert.strictEqual(get.mock.calls[1].arguments[0], '/mails?email=a%26b%40mailto.plus');
+    });
+
     test('should return success: false on network error', async (t: TestContext) => {
         t.mock.method(HttpClient.prototype, 'get', async () => {
             throw new Error('Network error');

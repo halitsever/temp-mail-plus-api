@@ -34,7 +34,7 @@ if (!inbox.success) {
 
 `success` is set by this library and tells you the HTTP request completed. `result` is a separate boolean that comes from the service's own JSON and is passed through untouched.
 
-A failed request is also logged with `console.error` by the HTTP layer before the method resolves.
+Nothing is logged. The error message is only in `error`, so log it yourself if you need it.
 
 ## `new TempMail(email, options?)`
 
@@ -195,7 +195,6 @@ const TEMP_MAIL_DOMAINS = [
   "fexbox.org",
   "mailbox.in.ua",
   "rover.info",
-  "chitthi.in",
   "fextemp.com",
   "any.pink",
   "merepost.com",

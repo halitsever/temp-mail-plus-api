@@ -97,7 +97,7 @@ if (!inbox.success) {
 }
 ```
 
-The client also prints the underlying error with `console.error` when a request fails. The constructor and `setEmail` are the only calls that throw, and only when the address has no `@`.
+The client does not log failed requests, so the message is only in `error`. The constructor and `setEmail` are the only calls that throw, and only when the address has no `@`.
 
 ## Set a timeout
 

@@ -77,7 +77,7 @@ if (!email.includes('@')) {
 }
 ```
 
-That is why every row in the table says accepted. It is enough for addresses from `TempMail.generateEmail()`, which are always eight lowercase letters or digits, an `@` and one of the service domains. For addresses you build yourself, run the regex first. Avoid `+` and `&` in addresses you pass to `fetchInbox` for now: that method puts the address in the URL without encoding it, as the [encodeURIComponent post](/blog/encodeuricomponent) shows.
+That is why every row in the table says accepted. It is enough for addresses from `TempMail.generateEmail()`, which are always eight lowercase letters or digits, an `@` and one of the service domains. For addresses you build yourself, run the regex first. Addresses with `+` or `&` work too, because the client encodes the address before it goes into the URL, as the [encodeURIComponent post](/blog/encodeuricomponent) shows.
 
 `temp-mail-plus-api` is an unofficial client for tempmail.plus. It is not affiliated with or endorsed by Temp Mail Plus.
 

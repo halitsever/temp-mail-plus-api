@@ -28,7 +28,7 @@ In each case the request methods resolve to `{ success: false, error }` instead 
 
 ## Which domains can I use?
 
-Nine domains are built in and exported as `TEMP_MAIL_DOMAINS`:
+Eight domains are built in and exported as `TEMP_MAIL_DOMAINS`:
 
 | Domain |
 | --- |
@@ -37,7 +37,6 @@ Nine domains are built in and exported as `TEMP_MAIL_DOMAINS`:
 | `fexbox.org` |
 | `mailbox.in.ua` |
 | `rover.info` |
-| `chitthi.in` |
 | `fextemp.com` |
 | `any.pink` |
 | `merepost.com` |
@@ -80,7 +79,7 @@ None is documented in the repository. Keep polling intervals at a second or more
 
 That is by design. `fetchInbox`, `fetchMailById` and `deleteMailById` catch request errors and resolve to `{ success: false, error }`. The constructor and `setEmail` throw only for an address without `@`. Details are in the [API reference](/reference/api#the-result-convention).
 
-You will still see the raw error in your logs, because the HTTP layer prints it with `console.error` before the method resolves.
+The client does not log the failure either. Read `error` on the result, or log it yourself.
 
 ## Does it run in the browser?
 

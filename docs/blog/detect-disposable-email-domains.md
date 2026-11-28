@@ -80,7 +80,7 @@ The free mail set above is an example. Build your own from your data.
 
 ## Test it with real disposable domains
 
-You need addresses you know are disposable. This project's client exports nine of them as `TEMP_MAIL_DOMAINS`, and on 28 November 2026 all nine were in the blocklist above. That makes them a handy fixture:
+You need addresses you know are disposable. This project's client exports eight of them as `TEMP_MAIL_DOMAINS`, and on 28 November 2026 all eight were in the blocklist above. That makes them a handy fixture:
 
 ```js
 import { test } from "node:test";
