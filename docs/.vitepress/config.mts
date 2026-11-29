@@ -112,6 +112,11 @@ export default defineConfig({
   },
 
   markdown: {
+    /** Semrush counts the zero-width space in heading permalinks as an empty anchor; aria-label already names the link. */
+    config: (md) => {
+      const html = md.renderer.rules.html_inline!
+      md.renderer.rules.html_inline = (tokens, i, ...rest) => (tokens[i].meta?.isPermalinkSymbol ? '' : html(tokens, i, ...rest))
+    },
     theme: 'github-dark-dimmed',
   },
 
