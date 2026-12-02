@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/halitsever/temp-mail-plus-api.git"
   },
-  "homepage": "https://github.com/halitsever/temp-mail-plus-api#readme",
+  "homepage": "https://projects.halit.org/temp-mail-plus-api/",
   "bugs": {
     "url": "https://github.com/halitsever/temp-mail-plus-api/issues"
   },
@@ -36,7 +36,7 @@
     "unofficial",
     "typescript"
   ],
-  "author": "Halit Sever <halitsever@protonmail.com>",
+  "author": "Halit Sever <halitsever@protonmail.com> (https://www.halit.org)",
   "description": "Unofficial Temp Mail Plus API client for Node.js and TypeScript. A temp mail API wrapper for tempmail.plus disposable email. Not affiliated with Temp Mail Plus.",
   "dependencies": {
     "axios": "^1.21.1"
