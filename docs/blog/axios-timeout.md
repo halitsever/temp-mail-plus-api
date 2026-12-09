@@ -1,18 +1,19 @@
 ---
-title: "Axios Timeout: Default, Per Request and Errors"
+title: "Axios Default Timeout Is 0 (None): Set It and Catch the Error"
 titleTemplate: false
-description: "Axios timeout explained: the default of 0, setting it on an instance or one request, the ECONNABORTED error it throws, and AbortSignal for a total time limit."
+description: "The axios default timeout is 0, so a request can wait forever. Set it globally, per instance or per request, catch ECONNABORTED, and see what it does not cover."
 headline: "Setting a timeout in axios and handling the error"
 date: "2026-11-28"
-keyword: "axios timeout"
-faq: [{"q": "What is the default timeout in axios?", "a": "0, which means no timeout. The axios README shows the option as timeout: 1000 with the comment default is 0 (no timeout)."}, {"q": "What error does an axios timeout throw?", "a": "An AxiosError with code ECONNABORTED and a message such as timeout of 500ms exceeded. With transitional.clarifyTimeoutError set to true the code is ETIMEDOUT instead."}, {"q": "How do I set a timeout for one axios request?", "a": "Pass timeout in that request's config, for example axios.get(url, { timeout: 5000 }). It overrides the instance default for that call only."}]
+updated: "2026-12-09"
+keyword: "axios default timeout"
+faq: [{"q": "What is the default timeout in axios?", "a": "0, which means no timeout. The axios README shows the option as timeout: 1000 with the comment default is 0 (no timeout). axios.defaults.timeout and axios.create().defaults.timeout both read 0."}, {"q": "What error does an axios timeout throw?", "a": "An AxiosError with code ECONNABORTED and a message such as timeout of 500ms exceeded. With transitional.clarifyTimeoutError set to true, or with the fetch adapter, the code is ETIMEDOUT instead."}, {"q": "How do I set a timeout for one axios request?", "a": "Pass timeout in that request's config, for example axios.get(url, { timeout: 5000 }). It overrides the instance default for that call only."}, {"q": "Is the axios timeout a limit on the whole request?", "a": "Not in Node.js with the default http adapter. There it fires when the socket stays silent for that long, so a server that keeps sending small chunks can run past it. Add signal: AbortSignal.timeout(ms) for a hard total limit."}]
 ---
 
 # Setting a timeout in axios and handling the error
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
 
-<p class="lead">axios waits forever by default. A request to a server that never answers keeps your script or test hanging until something else kills it. This post covers the timeout option, the error you get when it fires, and how this project's client sets a 10 second default that you can change.</p>
+<p class="lead">The axios default timeout is <code>0</code>, which means no timeout at all. A request to a server that never answers keeps your script or test hanging until something else kills it. This post covers where to set the timeout, the error you get when it fires, the case where it does not fire, and how this project's client sets a 10 second default that you can change.</p>
 
 ## The default is no timeout
 
@@ -24,7 +25,12 @@ The request config in the [axios README](https://github.com/axios/axios) documen
 timeout: 1000, // default is `0` (no timeout)
 ```
 
-The same README adds a note to set a timeout in production, because without one a stalled request can hang indefinitely.
+The same README adds a note to set a timeout in production, because without one a stalled request can hang indefinitely. Both defaults read zero on axios 1.22.0:
+
+```js
+axios.defaults.timeout;          // 0
+axios.create().defaults.timeout; // 0
+```
 
 ## Three places to set it
 
@@ -45,7 +51,7 @@ The request config wins over the instance, and the instance wins over the librar
 
 ## The error you get
 
-Pointed at a local server that waits two seconds before answering, a request with `timeout: 500` failed like this with axios 1.21.1:
+Pointed at a local server that waits two seconds before answering, a request with `timeout: 500` failed like this with axios 1.22.0 on Node.js 22:
 
 ```text
 code:    ECONNABORTED
@@ -69,6 +75,26 @@ try {
 
 `ECONNABORTED` also appears when a request is aborted for other reasons, so the message is the more precise signal if you need to tell them apart.
 
+## What the timeout does not cover
+
+In Node.js the default http adapter hands the value to the socket, so it measures silence, not total time. These runs used axios 1.22.0, Node.js 22.22.1 and `timeout: 500` against a local server:
+
+| Server behaviour | Result | After |
+| --- | --- | --- |
+| Waits 2 s, then answers | `ECONNABORTED`, timeout of 500ms exceeded | 547 ms |
+| Sends a byte every 300 ms for 2.4 s | Success | 2,423 ms |
+| Sends headers, then goes quiet for 2 s | `ERR_BAD_RESPONSE`, stream has been aborted | 513 ms |
+| Unreachable address, connect never completes | `ECONNABORTED`, timeout of 500ms exceeded | 506 ms |
+| Byte every 300 ms, `adapter: "fetch"` | `ETIMEDOUT`, timeout of 500ms exceeded | 505 ms |
+
+Three things follow from that table:
+
+- A slow download that keeps trickling data never times out, however long it takes.
+- Once the response headers have arrived, a stall shows up as `ERR_BAD_RESPONSE`, so a catch block that only checks `ECONNABORTED` misses it.
+- The connect phase is covered. A host that never accepts the connection fails on time.
+
+The fetch adapter behaves differently: there the timeout is a total limit and the code is `ETIMEDOUT` without any transitional flag. For a total limit on the http adapter, add a signal, described below.
+
 ## A POST with a timeout
 
 The config object is the third argument of `post`, after the body:
@@ -91,7 +117,13 @@ axios supports `AbortController` through the `signal` option. With [AbortSignal.
 await axios.get("https://example.com/api/data", { signal: AbortSignal.timeout(5000) });
 ```
 
-An aborted request rejects with `axios.CanceledError`, which `axios.isCancel(error)` recognises. Use `timeout` when you want axios's own error, and a signal when one limit should cover several steps or be cancelled from outside.
+An aborted request rejects with `axios.CanceledError` (code `ERR_CANCELED`), which `axios.isCancel(error)` recognises. Both options can sit on one request: `timeout` catches a silent server early and the signal caps the total. With `timeout: 500` and `AbortSignal.timeout(1000)`, the trickling server from the table above was cut off at 1,006 ms instead of running to 2.4 s:
+
+```js
+await axios.get(url, { timeout: 5000, signal: AbortSignal.timeout(30000) });
+```
+
+Use `timeout` when you want axios's own error, and a signal when one limit should cover several steps or be cancelled from outside.
 
 ## How this project's client uses it
 
@@ -122,15 +154,19 @@ The client does not throw on a timeout. Like every other failure, it resolves to
 
 ### What is the default timeout in axios?
 
-0, which means no timeout. The axios README shows the option as timeout: 1000 with the comment default is 0 (no timeout).
+0, which means no timeout. The axios README shows the option as timeout: 1000 with the comment default is 0 (no timeout). axios.defaults.timeout and axios.create().defaults.timeout both read 0.
 
 ### What error does an axios timeout throw?
 
-An AxiosError with code ECONNABORTED and a message such as timeout of 500ms exceeded. With transitional.clarifyTimeoutError set to true the code is ETIMEDOUT instead.
+An AxiosError with code ECONNABORTED and a message such as timeout of 500ms exceeded. With transitional.clarifyTimeoutError set to true, or with the fetch adapter, the code is ETIMEDOUT instead.
 
 ### How do I set a timeout for one axios request?
 
 Pass timeout in that request's config, for example axios.get(url, { timeout: 5000 }). It overrides the instance default for that call only.
+
+### Is the axios timeout a limit on the whole request?
+
+Not in Node.js with the default http adapter. There it fires when the socket stays silent for that long, so a server that keeps sending small chunks can run past it. Add signal: AbortSignal.timeout(ms) for a hard total limit.
 
 ## Related posts
 

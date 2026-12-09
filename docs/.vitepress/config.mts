@@ -21,7 +21,7 @@ function pageJsonLd(fm: Record<string, any>, url: string, title: string) {
         url,
         mainEntityOfPage: url,
         datePublished: fm.date,
-        dateModified: fm.date,
+        dateModified: fm.updated ?? fm.date,
         inLanguage: 'en',
         image: `${site}og.png`,
         keywords: fm.keyword,
@@ -107,6 +107,7 @@ export default defineConfig({
     )
     fm.head.push(['meta', { property: 'og:type', content: fm.date ? 'article' : 'website' }])
     if (fm.date) fm.head.push(['meta', { property: 'article:published_time', content: fm.date }])
+    if (fm.updated) fm.head.push(['meta', { property: 'article:modified_time', content: fm.updated }])
     const ld = pageJsonLd(fm, url, title)
     if (ld) fm.head.push(['script', { type: 'application/ld+json' }, JSON.stringify(ld)])
   },

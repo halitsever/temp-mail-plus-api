@@ -1,18 +1,19 @@
 ---
-title: "application/x-www-form-urlencoded Explained"
+title: "application/x-www-form-urlencoded: Format, Examples and curl"
 titleTemplate: false
-description: "What application/x-www-form-urlencoded means, how keys and values are encoded, how it differs from JSON and multipart, and how to send it with fetch or axios."
+description: "What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios."
 headline: "How a form-urlencoded request body is built"
 date: "2026-11-28"
-keyword: "x-www-form-urlencoded"
-faq: [{"q": "What does x-www-form-urlencoded look like?", "a": "Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +."}, {"q": "When should I use multipart/form-data instead?", "a": "MDN says to use multipart/form-data when a form includes files or a lot of data, because percent-encoding makes the urlencoded format a poor fit for binary content."}, {"q": "How do I send form-urlencoded data with axios?", "a": "Pass a URLSearchParams object as the data. axios serializes plain objects to JSON by default, so an object alone is not enough."}]
+updated: "2026-12-09"
+keyword: "application/x-www-form-urlencoded"
+faq: [{"q": "What is application/x-www-form-urlencoded?", "a": "The content type for a request body made of key=value pairs joined by &, encoded the same way as a URL query string. It is the default encoding of an HTML form sent with method post."}, {"q": "What does x-www-form-urlencoded look like?", "a": "Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +."}, {"q": "When should I use multipart/form-data instead?", "a": "MDN says to use multipart/form-data when a form includes files or a lot of data, because percent-encoding makes the urlencoded format a poor fit for binary content."}, {"q": "How do I send form-urlencoded data with axios?", "a": "Pass a URLSearchParams object as the data. A plain object is sent as JSON unless you also set the Content-Type header to application/x-www-form-urlencoded, in which case axios 1.x serializes it for you."}, {"q": "How do I send x-www-form-urlencoded with curl?", "a": "curl -d sends the data as written with this content type. Use --data-urlencode for each value that contains spaces, &, + or @, so curl encodes it first."}]
 ---
 
 # How a form-urlencoded request body is built
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
 
-<p class="lead">application/x-www-form-urlencoded is the content type an HTML form uses by default, and many older APIs still expect it. The body looks like a query string. This post shows the format, how to send it from JavaScript, and the DELETE request this project's client makes with it.</p>
+<p class="lead"><code>application/x-www-form-urlencoded</code> is the content type for a request body made of <code>key=value</code> pairs joined by <code>&amp;</code>, encoded like a URL query string. An HTML form uses it by default, and many older APIs and OAuth token endpoints still expect it. This post shows the format, the charset question, curl, fetch and axios, and the DELETE request this project's client makes with it.</p>
 
 ## The format
 
@@ -27,7 +28,24 @@ Content-Length: 27
 field1=value1&field2=value2
 ```
 
-It is the default encoding of an HTML `<form method="post">`. The other two a form can send are `multipart/form-data` and `text/plain`.
+It is the default encoding of an HTML `<form method="post">`. The other two a form can send are `multipart/form-data` and `text/plain`. A form with `method="get"` uses the same encoding, but puts the string in the URL's query instead of the body.
+
+## What charset=UTF-8 means
+
+You will often see the header as `application/x-www-form-urlencoded; charset=UTF-8`. Clients add it themselves: `fetch` with a URLSearchParams body sent `application/x-www-form-urlencoded;charset=UTF-8`, and axios sent `;charset=utf-8`. The [URL Standard](https://url.spec.whatwg.org/#application/x-www-form-urlencoded) says only UTF-8 is conforming for this format, so the parameter states what a modern parser assumes anyway. Some servers still compare the header as a whole string, which is the main reason to match what an API's own pages send.
+
+## Arrays and nested values
+
+The format has no arrays. A list is a key repeated, and every library picks its own convention:
+
+```js
+new URLSearchParams([["tag", "a"], ["tag", "b"]]).toString();
+// tag=a&tag=b
+new URLSearchParams({ tag: ["a", "b"] }).toString();
+// tag=a%2Cb   (the array was turned into the string "a,b")
+```
+
+axios uses brackets when it serializes an object, shown in the next section. Check which one the server reads before you pick.
 
 ## Compared with JSON and multipart
 
@@ -59,6 +77,34 @@ const params = new URLSearchParams({ foo: "bar" });
 params.append("extraparam", "value");
 axios.post("/foo", params);
 ```
+
+axios 1.x has a second way: set the header and pass the object. It then serializes the object itself. With axios 1.22.0 a local echo server received these bodies:
+
+```js
+const data = { a: 1, b: "two words", c: [1, 2], d: { e: "f" } };
+
+await axios.post(url, data);
+// application/json
+// {"a":1,"b":"two words","c":[1,2],"d":{"e":"f"}}
+
+await axios.post(url, data, { headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+// application/x-www-form-urlencoded
+// a=1&b=two+words&c%5B%5D=1&c%5B%5D=2&d%5Be%5D=f   (c[]=1&c[]=2&d[e]=f)
+```
+
+## Sending it with curl
+
+`curl -d` sets the content type to `application/x-www-form-urlencoded` but sends the text exactly as you typed it. `--data-urlencode` encodes each value first. Against the same echo server, with curl 8.18:
+
+```bash
+curl -d 'email=dev+signup@mailto.plus&note=a b' http://localhost:3000/
+# body: email=dev+signup@mailto.plus&note=a b
+
+curl --data-urlencode 'email=dev+signup@mailto.plus' --data-urlencode 'note=a b & c' http://localhost:3000/
+# body: email=dev%2Bsignup%40mailto.plus&note=a+b+%26+c
+```
+
+The first body looks fine but is wrong: a parser turns every `+` into a space, so the server reads the address as `dev signup@mailto.plus`. `-F` is a different thing again: it sends `multipart/form-data`.
 
 ## Reading it in Node.js
 
@@ -98,12 +144,17 @@ Two details. A DELETE with a body is allowed, and the axios README lists DELETE 
 
 ## Common mistakes
 
-- Sending an object with axios and expecting a form. It arrives as JSON.
+- Sending an object with axios without the Content-Type header and expecting a form. It arrives as JSON.
+- Using `curl -d` with a value that contains `+`, `&` or a space. Use `--data-urlencode` for it.
 - Setting the header by hand but sending `JSON.stringify(...)` as the body.
 - Encoding values with `encodeURIComponent` and then passing them to URLSearchParams, which encodes them a second time.
 - Building the body with string concatenation and forgetting that `&`, `=` and `+` inside a value must be encoded.
 
 ## FAQ
+
+### What is application/x-www-form-urlencoded?
+
+The content type for a request body made of key=value pairs joined by &, encoded the same way as a URL query string. It is the default encoding of an HTML form sent with method post.
 
 ### What does x-www-form-urlencoded look like?
 
@@ -115,7 +166,11 @@ MDN says to use multipart/form-data when a form includes files or a lot of data,
 
 ### How do I send form-urlencoded data with axios?
 
-Pass a URLSearchParams object as the data. axios serializes plain objects to JSON by default, so an object alone is not enough.
+Pass a URLSearchParams object as the data. A plain object is sent as JSON unless you also set the Content-Type header to application/x-www-form-urlencoded, in which case axios 1.x serializes it for you.
+
+### How do I send x-www-form-urlencoded with curl?
+
+curl -d sends the data as written with this content type. Use --data-urlencode for each value that contains spaces, &, + or @, so curl encodes it first.
 
 ## Related posts
 

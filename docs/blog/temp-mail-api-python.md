@@ -24,9 +24,9 @@ From [src/index.ts](https://github.com/halitsever/temp-mail-plus-api/blob/main/s
 | --- | --- | --- |
 | List the inbox | `GET https://tempmail.plus/api/mails` | `email` in the query |
 | Read one mail | `GET https://tempmail.plus/api/mails/<mail_id>` | `email` in the query |
-| Delete one mail | `DELETE https://tempmail.plus/api/mails/<mail_id>` | `email` and `epin` as form fields |
+| Delete one mail | `DELETE https://tempmail.plus/api/mails/<mail_id>` | `email` and `epin` as [form fields](/blog/x-www-form-urlencoded) |
 
-No API key or token is sent. The client sets browser-like headers (a desktop Chrome `User-Agent`, `X-Requested-With: XMLHttpRequest`, an `Accept` for JSON) and a 10 second timeout.
+No API key or token is sent. The client sets browser-like headers (a desktop Chrome `User-Agent`, `X-Requested-With: XMLHttpRequest`, an `Accept` for JSON, plus the [Sec-CH-UA client hints](/blog/sec-ch-ua)) and a [10 second timeout](/blog/axios-timeout).
 
 ## Node.js with the client
 

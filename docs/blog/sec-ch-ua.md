@@ -1,16 +1,17 @@
 ---
-title: "Sec-CH-UA Header: What Chrome Sends and Why"
+title: "Sec-CH-UA Header: Values, Platform Hint and Browser Support"
 titleTemplate: false
-description: "What the Sec-CH-UA header contains, why it lists a fake brand, which hints Chrome sends without Accept-CH, and how to set these headers in axios from Node.js."
+description: "The Sec-CH-UA header and UA client hints, captured from real Chrome: brand list, fake brand, Sec-CH-UA-Platform values, which browsers send it, and axios."
 headline: "Reading the Sec-CH-UA client hint, with real request headers"
 date: "2026-11-28"
+updated: "2026-12-09"
 keyword: "sec-ch-ua"
-faq: [{"q": "What is the Sec-CH-UA header?", "a": "A user agent client hint. MDN describes it as the browser's branding and significant version information, sent as a comma-separated list of brands with a version for each."}, {"q": "Why does Sec-CH-UA contain Not A Brand?", "a": "MDN says the header may include fake brands in any position and with any name, so that servers cannot reject unknown browsers outright by matching an exact list."}, {"q": "Do I need Accept-CH to receive Sec-CH-UA?", "a": "No. MDN calls it a low entropy hint that is sent by default. Higher entropy hints, such as the full version list or the CPU architecture, are only sent after the server asks for them with Accept-CH."}]
+faq: [{"q": "What is the Sec-CH-UA header?", "a": "A user agent client hint. MDN describes it as the browser's branding and significant version information, sent as a comma-separated list of brands with a version for each."}, {"q": "Why does Sec-CH-UA contain Not A Brand?", "a": "MDN says the header may include fake brands in any position and with any name, so that servers cannot reject unknown browsers outright by matching an exact list."}, {"q": "Which values can Sec-CH-UA-Platform have?", "a": "MDN lists Android, Chrome OS, Chromium OS, iOS, Linux, macOS, Windows and Unknown, each sent as a quoted string such as \"macOS\"."}, {"q": "Does Firefox or Safari send Sec-CH-UA?", "a": "No. MDN's compatibility data lists Chrome from version 89, the Chromium-based browsers such as Edge and Opera, and Samsung Internet from 23. Firefox and Safari do not send it."}, {"q": "Do I need Accept-CH to receive Sec-CH-UA?", "a": "No. MDN calls it a low entropy hint that is sent by default. Higher entropy hints, such as the full version list or the CPU architecture, are only sent after the server asks for them with Accept-CH."}]
 ---
 
 # Reading the Sec-CH-UA client hint, with real request headers
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
 
 <p class="lead">Sec-CH-UA is a request header Chromium browsers send next to User-Agent. It names the browser brands and their major versions in a structured list. This post shows what it contains, with headers captured from a real Chrome, and why this project's Node.js client sends a copy of it.</p>
 
@@ -51,6 +52,26 @@ sec-ch-ua-full-version-list: "Not-A.Brand";v="99.0.0.0", "Google Chrome";v="157.
 ```
 
 MDN marks the header as experimental and limited to secure contexts in some browsers. The test above used `http://localhost`, which browsers treat as secure. MDN also notes that the feature is not Baseline because it does not work in some of the most widely used browsers, so a server must keep working without it.
+
+## Sec-CH-UA-Platform and Sec-CH-UA-Mobile values
+
+The two companions are short. `Sec-CH-UA-Mobile` is a structured boolean: `?0` on a desktop browser, `?1` on a phone. `Sec-CH-UA-Platform` is one quoted string, and [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-UA-Platform) lists the values it can take:
+
+| Value | Platform |
+| --- | --- |
+| `"Windows"` | Windows |
+| `"macOS"` | macOS |
+| `"Linux"` | Linux, as in the capture above |
+| `"Android"` | Android |
+| `"iOS"` | iOS |
+| `"Chrome OS"`, `"Chromium OS"` | ChromeOS builds |
+| `"Unknown"` | Anything else |
+
+The platform version, such as the Windows release, is a separate high entropy hint, `Sec-CH-UA-Platform-Version`, and only arrives after `Accept-CH`.
+
+## Which browsers send it
+
+[MDN's compatibility data](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-CH-UA#browser_compatibility) lists Chrome from version 89, the browsers built on Chromium (Edge, Opera, Android WebView) and Samsung Internet from version 23. Firefox and Safari do not send it, and neither does the iOS WebView that browsers on iOS are built on. Firefox 157, driven by Playwright against the same local server on 9 December 2026, sent no `sec-ch-` header at all. A server that reads client hints still needs the User-Agent string for those visitors.
 
 ## The same data in JavaScript
 
@@ -112,6 +133,14 @@ A user agent client hint. MDN describes it as the browser's branding and signifi
 ### Why does Sec-CH-UA contain Not A Brand?
 
 MDN says the header may include fake brands in any position and with any name, so that servers cannot reject unknown browsers outright by matching an exact list.
+
+### Which values can Sec-CH-UA-Platform have?
+
+MDN lists Android, Chrome OS, Chromium OS, iOS, Linux, macOS, Windows and Unknown, each sent as a quoted string such as "macOS".
+
+### Does Firefox or Safari send Sec-CH-UA?
+
+No. MDN's compatibility data lists Chrome from version 89, the Chromium-based browsers such as Edge and Opera, and Samsung Internet from 23. Firefox and Safari do not send it.
 
 ### Do I need Accept-CH to receive Sec-CH-UA?
 
