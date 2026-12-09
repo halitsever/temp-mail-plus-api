@@ -50,7 +50,7 @@ How URLSearchParams builds and parses query strings in JavaScript and Node.js: a
 
 ## [How a form-urlencoded request body is built](/blog/x-www-form-urlencoded)
 
-What application/x-www-form-urlencoded means, how keys and values are encoded, how it differs from JSON and multipart, and how to send it with fetch or axios.
+What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios.
 
 ## [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
 
@@ -58,8 +58,8 @@ Email validation in JavaScript with the regex browsers use for type=email, teste
 
 ## [Setting a timeout in axios and handling the error](/blog/axios-timeout)
 
-Axios timeout explained: the default of 0, setting it on an instance or one request, the ECONNABORTED error it throws, and AbortSignal for a total time limit.
+The axios default timeout is 0, so a request can wait forever. Set it globally, per instance or per request, catch ECONNABORTED, and see what it does not cover.
 
 ## [Reading the Sec-CH-UA client hint, with real request headers](/blog/sec-ch-ua)
 
-What the Sec-CH-UA header contains, why it lists a fake brand, which hints Chrome sends without Accept-CH, and how to set these headers in axios from Node.js.
+The Sec-CH-UA header and UA client hints, captured from real Chrome: brand list, fake brand, Sec-CH-UA-Platform values, which browsers send it, and axios.

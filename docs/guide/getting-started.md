@@ -101,7 +101,7 @@ The client does not log failed requests, so the message is only in `error`. The 
 
 ## Set a timeout
 
-Requests time out after 10 seconds by default. Pass your own value in milliseconds as the second constructor argument.
+Requests time out after 10 seconds by default, where plain axios would wait forever ([axios default timeout](/blog/axios-timeout)). Pass your own value in milliseconds as the second constructor argument.
 
 ```js
 const tempMail = new TempMail("halit@rover.info", { timeout: 5000 });
