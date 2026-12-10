@@ -8,6 +8,12 @@ const description = 'Temp mail API client for Node.js and TypeScript. Create dis
 const repo = 'https://github.com/halitsever/temp-mail-plus-api'
 const author = { '@type': 'Person', name: 'Halit Sever', url: 'https://github.com/halitsever' }
 
+/** Blog posts carry their own cover from docs/public/blog/covers, every other page the site card. */
+function coverOf(url: string) {
+  const slug = url.match(/\/blog\/([^/]+?)(?:\.html)?$/)?.[1]
+  return slug ? `${site}blog/covers/${slug}.jpg` : `${site}og.png`
+}
+
 /** BlogPosting and breadcrumbs for posts, FAQPage wherever the page shows its FAQ. */
 function pageJsonLd(fm: Record<string, any>, url: string, title: string) {
   const person = { ...author, url: 'https://halit.org' }
@@ -23,7 +29,7 @@ function pageJsonLd(fm: Record<string, any>, url: string, title: string) {
         datePublished: fm.date,
         dateModified: fm.updated ?? fm.date,
         inLanguage: 'en',
-        image: `${site}og.png`,
+        image: coverOf(url),
         keywords: fm.keyword,
         author: person,
         publisher: person,
@@ -85,11 +91,7 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/temp-mail-plus-api/favicon.svg', type: 'image/svg+xml' }],
     ['meta', { name: 'theme-color', content: '#F4EEE1' }],
     ['meta', { property: 'og:site_name', content: name }],
-    ['meta', { property: 'og:image', content: `${site}og.png` }],
-    ['meta', { property: 'og:image:width', content: '1280' }],
-    ['meta', { property: 'og:image:height', content: '640' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: `${site}og.png` }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(jsonLd)],
   ],
 
@@ -104,6 +106,10 @@ export default defineConfig({
       ['meta', { property: 'og:url', content: url }],
       ['meta', { property: 'og:title', content: isHome ? homeTitle : fm.titleTemplate === false ? title : `${title} | ${name}` }],
       ['meta', { property: 'og:description', content: fm.description ?? description }],
+      ['meta', { property: 'og:image', content: coverOf(url) }],
+      ['meta', { property: 'og:image:width', content: '1280' }],
+      ['meta', { property: 'og:image:height', content: coverOf(url).endsWith('.jpg') ? '720' : '640' }],
+      ['meta', { name: 'twitter:image', content: coverOf(url) }],
     )
     fm.head.push(['meta', { property: 'og:type', content: fm.date ? 'article' : 'website' }])
     if (fm.date) fm.head.push(['meta', { property: 'article:published_time', content: fm.date }])
