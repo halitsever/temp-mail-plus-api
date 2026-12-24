@@ -9,7 +9,7 @@ keyword: "application/x-www-form-urlencoded"
 faq: [{"q": "What is application/x-www-form-urlencoded?", "a": "The content type for a request body made of key=value pairs joined by &, encoded the same way as a URL query string. It is the default encoding of an HTML form sent with method post."}, {"q": "What does x-www-form-urlencoded look like?", "a": "Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +."}, {"q": "When should I use multipart/form-data instead?", "a": "MDN says to use multipart/form-data when a form includes files or a lot of data, because percent-encoding makes the urlencoded format a poor fit for binary content."}, {"q": "How do I send form-urlencoded data with axios?", "a": "Pass a URLSearchParams object as the data. A plain object is sent as JSON unless you also set the Content-Type header to application/x-www-form-urlencoded, in which case axios 1.x serializes it for you."}, {"q": "How do I send x-www-form-urlencoded with curl?", "a": "curl -d sends the data as written with this content type. Use --data-urlencode for each value that contains spaces, &, + or @, so curl encodes it first."}]
 ---
 
-# How a form-urlencoded request body is built
+# application/x-www-form-urlencoded explained, with examples
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
 

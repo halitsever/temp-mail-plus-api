@@ -9,7 +9,7 @@ keyword: "sec-ch-ua"
 faq: [{"q": "What is the Sec-CH-UA header?", "a": "A user agent client hint. MDN describes it as the browser's branding and significant version information, sent as a comma-separated list of brands with a version for each."}, {"q": "Why does Sec-CH-UA contain Not A Brand?", "a": "MDN says the header may include fake brands in any position and with any name, so that servers cannot reject unknown browsers outright by matching an exact list."}, {"q": "Which values can Sec-CH-UA-Platform have?", "a": "MDN lists Android, Chrome OS, Chromium OS, iOS, Linux, macOS, Windows and Unknown, each sent as a quoted string such as \"macOS\"."}, {"q": "Does Firefox or Safari send Sec-CH-UA?", "a": "No. MDN's compatibility data lists Chrome from version 89, the Chromium-based browsers such as Edge and Opera, and Samsung Internet from 23. Firefox and Safari do not send it."}, {"q": "Do I need Accept-CH to receive Sec-CH-UA?", "a": "No. MDN calls it a low entropy hint that is sent by default. Higher entropy hints, such as the full version list or the CPU architecture, are only sent after the server asks for them with Accept-CH."}]
 ---
 
-# Reading the Sec-CH-UA client hint, with real request headers
+# The Sec-CH-UA header explained, with real browser values
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
 
