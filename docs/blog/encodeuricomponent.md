@@ -127,6 +127,6 @@ In a query string parsed as application/x-www-form-urlencoded, + means a space. 
 ## Related posts
 
 - [Building and parsing query strings with URLSearchParams](/blog/urlsearchparams)
-- [How a form-urlencoded request body is built](/blog/x-www-form-urlencoded)
+- [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
 - [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
 - [All posts](/blog/)

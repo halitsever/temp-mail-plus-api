@@ -2,7 +2,7 @@
 title: "Sec-CH-UA Header: Values, Platform Hint and Browser Support"
 titleTemplate: false
 description: "The Sec-CH-UA header and UA client hints, captured from real Chrome: brand list, fake brand, Sec-CH-UA-Platform values, which browsers send it, and axios."
-headline: "Reading the Sec-CH-UA client hint, with real request headers"
+headline: "The Sec-CH-UA header explained, with real browser values"
 date: "2026-11-28"
 updated: "2026-12-09"
 keyword: "sec-ch-ua"
@@ -149,6 +149,6 @@ No. MDN calls it a low entropy hint that is sent by default. Higher entropy hint
 ## Related posts
 
 - [Setting a timeout in axios and handling the error](/blog/axios-timeout)
-- [How a form-urlencoded request body is built](/blog/x-www-form-urlencoded)
+- [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
 - [Temp Mail Plus explained: the service and its web API](/blog/what-is-temp-mail-plus)
 - [All posts](/blog/)
