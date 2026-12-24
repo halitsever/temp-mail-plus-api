@@ -2,7 +2,7 @@
 title: "application/x-www-form-urlencoded: Format, Examples and curl"
 titleTemplate: false
 description: "What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios."
-headline: "How a form-urlencoded request body is built"
+headline: "application/x-www-form-urlencoded explained, with examples"
 date: "2026-11-28"
 updated: "2026-12-09"
 keyword: "application/x-www-form-urlencoded"

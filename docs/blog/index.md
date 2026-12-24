@@ -48,7 +48,7 @@ What encodeURIComponent escapes and what it leaves alone, how it differs from en
 
 How URLSearchParams builds and parses query strings in JavaScript and Node.js: append, get, set, toString, why + turns into a space, and form bodies.
 
-## [How a form-urlencoded request body is built](/blog/x-www-form-urlencoded)
+## [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
 
 What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios.
 
@@ -60,6 +60,6 @@ Email validation in JavaScript with the regex browsers use for type=email, teste
 
 The axios default timeout is 0, so a request can wait forever. Set it globally, per instance or per request, catch ECONNABORTED, and see what it does not cover.
 
-## [Reading the Sec-CH-UA client hint, with real request headers](/blog/sec-ch-ua)
+## [The Sec-CH-UA header explained, with real browser values](/blog/sec-ch-ua)
 
 The Sec-CH-UA header and UA client hints, captured from real Chrome: brand list, fake brand, Sec-CH-UA-Platform values, which browsers send it, and axios.

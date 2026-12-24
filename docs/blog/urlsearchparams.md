@@ -108,6 +108,6 @@ No. The constructor strips one leading question mark but does not parse a full U
 ## Related posts
 
 - [What encodeURIComponent escapes, and the bug it prevents](/blog/encodeuricomponent)
-- [How a form-urlencoded request body is built](/blog/x-www-form-urlencoded)
+- [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
 - [Calling the Temp Mail Plus endpoints from Python and Node.js](/blog/temp-mail-api-python)
 - [All posts](/blog/)
