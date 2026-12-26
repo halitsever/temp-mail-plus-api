@@ -170,7 +170,7 @@ Not in Node.js with the default http adapter. There it fires when the socket sta
 
 ## Related posts
 
-- [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
+- [application/x-www-form-urlencoded converter and examples](/blog/x-www-form-urlencoded)
 - [Calling the Temp Mail Plus endpoints from Python and Node.js](/blog/temp-mail-api-python)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
 - [All posts](/blog/)

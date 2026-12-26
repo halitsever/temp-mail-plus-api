@@ -1,19 +1,27 @@
 ---
-title: "application/x-www-form-urlencoded: Format, Examples and curl"
+title: "x-www-form-urlencoded: Converter, Format and Examples"
 titleTemplate: false
-description: "What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios."
-headline: "application/x-www-form-urlencoded explained, with examples"
+description: "Convert JSON to an x-www-form-urlencoded body and back, and copy the request for curl, fetch, axios, Python or PHP. With the format explained by example."
+headline: "application/x-www-form-urlencoded converter and examples"
 date: "2026-11-28"
-updated: "2026-12-09"
+updated: "2026-12-26"
 keyword: "application/x-www-form-urlencoded"
-faq: [{"q": "What is application/x-www-form-urlencoded?", "a": "The content type for a request body made of key=value pairs joined by &, encoded the same way as a URL query string. It is the default encoding of an HTML form sent with method post."}, {"q": "What does x-www-form-urlencoded look like?", "a": "Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +."}, {"q": "When should I use multipart/form-data instead?", "a": "MDN says to use multipart/form-data when a form includes files or a lot of data, because percent-encoding makes the urlencoded format a poor fit for binary content."}, {"q": "How do I send form-urlencoded data with axios?", "a": "Pass a URLSearchParams object as the data. A plain object is sent as JSON unless you also set the Content-Type header to application/x-www-form-urlencoded, in which case axios 1.x serializes it for you."}, {"q": "How do I send x-www-form-urlencoded with curl?", "a": "curl -d sends the data as written with this content type. Use --data-urlencode for each value that contains spaces, &, + or @, so curl encodes it first."}]
+faq: [{"q": "What is application/x-www-form-urlencoded?", "a": "The content type for a request body made of key=value pairs joined by &, encoded the same way as a URL query string. It is the default encoding of an HTML form sent with method post."}, {"q": "What does x-www-form-urlencoded look like?", "a": "Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +."}, {"q": "How do I convert JSON to x-www-form-urlencoded?", "a": "In JavaScript, new URLSearchParams(object).toString() does it for flat data. Lists and nested objects need a naming convention first, such as tags[]=a or address[city]=Izmir. The converter on this page writes all the common ones."}, {"q": "When should I use multipart/form-data instead?", "a": "MDN says to use multipart/form-data when a form includes files or a lot of data, because percent-encoding makes the urlencoded format a poor fit for binary content."}, {"q": "How do I send form-urlencoded data with axios?", "a": "Pass a URLSearchParams object as the data. A plain object is sent as JSON unless you also set the Content-Type header to application/x-www-form-urlencoded, in which case axios 1.x serializes it for you."}, {"q": "How do I send x-www-form-urlencoded with curl?", "a": "curl -d sends the data as written with this content type. Use --data-urlencode for each value that contains spaces, &, + or @, so curl encodes it first."}]
 ---
 
-# application/x-www-form-urlencoded explained, with examples
+# application/x-www-form-urlencoded converter and examples
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-09">9 December 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2026-12-26">26 December 2026</time></p>
 
-<p class="lead"><code>application/x-www-form-urlencoded</code> is the content type for a request body made of <code>key=value</code> pairs joined by <code>&amp;</code>, encoded like a URL query string. An HTML form uses it by default, and many older APIs and OAuth token endpoints still expect it. This post shows the format, the charset question, curl, fetch and axios, and the DELETE request this project's client makes with it.</p>
+<p class="lead"><code>application/x-www-form-urlencoded</code> is the content type for a request body made of <code>key=value</code> pairs joined by <code>&amp;</code>, encoded like a URL query string. An HTML form uses it by default, and many older APIs and OAuth token endpoints still expect it. Paste your data below to convert it. After that comes the format itself, the charset question, and curl, fetch and axios.</p>
+
+## Convert JSON to a form body and back
+
+Everything runs in your browser, nothing is sent anywhere.
+
+<FormBody />
+
+Not sure which style for lists your server wants? PHP and Rails read `tags[]=a`. Java servlets, Go and Python's `parse_qs` read the repeated `tags=a&tags=b`. When you decode a body, every value stays a string, because the format has no numbers, booleans or null.
 
 ## The format
 
@@ -159,6 +167,10 @@ The content type for a request body made of key=value pairs joined by &, encoded
 ### What does x-www-form-urlencoded look like?
 
 Key and value pairs joined by &, with = between each key and value, for example field1=value1&field2=value2. Non-alphanumeric characters are percent-encoded and spaces become +.
+
+### How do I convert JSON to x-www-form-urlencoded?
+
+In JavaScript, `new URLSearchParams(object).toString()` does it for flat data. Lists and nested objects need a naming convention first, such as `tags[]=a` or `address[city]=Izmir`. The converter on this page writes all the common ones.
 
 ### When should I use multipart/form-data instead?
 
