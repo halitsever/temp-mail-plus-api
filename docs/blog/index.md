@@ -48,9 +48,9 @@ What encodeURIComponent escapes and what it leaves alone, how it differs from en
 
 How URLSearchParams builds and parses query strings in JavaScript and Node.js: append, get, set, toString, why + turns into a space, and form bodies.
 
-## [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
+## [application/x-www-form-urlencoded converter and examples](/blog/x-www-form-urlencoded)
 
-What application/x-www-form-urlencoded means, with a body example, charset=UTF-8, arrays, curl -d vs --data-urlencode, and sending it from fetch and axios.
+Convert JSON to an x-www-form-urlencoded body and back, and copy the request for curl, fetch, axios, Python or PHP. With the format explained by example.
 
 ## [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
 

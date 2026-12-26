@@ -149,6 +149,6 @@ No. MDN calls it a low entropy hint that is sent by default. Higher entropy hint
 ## Related posts
 
 - [Setting a timeout in axios and handling the error](/blog/axios-timeout)
-- [application/x-www-form-urlencoded explained, with examples](/blog/x-www-form-urlencoded)
+- [application/x-www-form-urlencoded converter and examples](/blog/x-www-form-urlencoded)
 - [Temp Mail Plus explained: the service and its web API](/blog/what-is-temp-mail-plus)
 - [All posts](/blog/)

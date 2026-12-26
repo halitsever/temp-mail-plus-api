@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/latin-600.css'
 import './custom.css'
 import Landing from './Landing.vue'
 import SiteFooter from './SiteFooter.vue'
+import FormBody from './FormBody.vue'
 
 export default {
   extends: DefaultTheme,
@@ -15,5 +16,6 @@ export default {
   Layout: () => h(DefaultTheme.Layout, null, { 'doc-after': () => h(SiteFooter) }),
   enhanceApp({ app }) {
     app.component('Landing', Landing)
+    app.component('FormBody', FormBody)
   },
 } satisfies Theme
