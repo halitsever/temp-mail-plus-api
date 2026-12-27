@@ -189,4 +189,5 @@ curl -d sends the data as written with this content type. Use --data-urlencode f
 - [Building and parsing query strings with URLSearchParams](/blog/urlsearchparams)
 - [What encodeURIComponent escapes, and the bug it prevents](/blog/encodeuricomponent)
 - [Setting a timeout in axios and handling the error](/blog/axios-timeout)
+- [HTTP 409 Conflict: find what clashed, then fix it](/blog/409-error)
 - [All posts](/blog/)
