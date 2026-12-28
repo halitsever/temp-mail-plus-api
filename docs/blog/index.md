@@ -64,6 +64,10 @@ Test an email regex on real addresses, see why each one passes or fails, and fin
 
 A 401 error means the server doesn't accept your login or token. Paste your curl command or header to find the reason, such as an expired or empty token.
 
+## [422 error: see which field is wrong](/blog/422-error)
+
+A 422 error means the server read your data but refused a value in it. Paste the answer to see each field and what to send, or fix it as a visitor.
+
 ## [HTTP 409 Conflict: find what clashed, then fix it](/blog/409-error)
 
 A 409 error means your request clashes with something the server already has. What to do as a visitor, and how to find and fix the conflict in an API.
