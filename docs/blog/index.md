@@ -8,6 +8,10 @@ description: "Disposable email and HTTP guides for developers: temp mail service
 
 <p class="lead">Articles about disposable email from a developer's side: what the services do, how to read an inbox from code, how to block throwaway domains in your own app and how to test signup mail. They are written by the author of temp-mail-plus-api, an unofficial Node.js client for tempmail.plus that is not affiliated with Temp Mail Plus.</p>
 
+## [Gmail alias: make one in a second and send from it](/blog/gmail-alias)
+
+Type your address and a word to get a Gmail alias that works at once. How to filter it, send mail from it, and get a second Gmail address on one account.
+
 ## [Gmail temp mail: plus aliases, dots or a separate inbox](/blog/gmail-temp-mail)
 
 Can Gmail give you a temporary email? What plus addressing and dot aliases really do, where they fall short, and when a disposable inbox is the better choice.

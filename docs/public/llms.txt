@@ -9,6 +9,7 @@ Install with `npm install temp-mail-plus-api`. The package is CommonJS: use `con
 - [Website](https://projects.halit.org/temp-mail-plus-api/): getting started, API reference with return shapes, email testing guide, FAQ and limits
 - [Free temp mail API for Node.js](https://projects.halit.org/temp-mail-plus-api/node-temp-mail/): a ten-line script that creates an address, reads the inbox and deletes a mail, with no API key
 - [Blog](https://projects.halit.org/temp-mail-plus-api/blog/): articles on disposable email for developers
+- [Gmail alias: make one in a second and send from it](https://projects.halit.org/temp-mail-plus-api/blog/gmail-alias): Type your address and a word to get a Gmail alias that works at once. How to filter it, send mail from it, and get a second Gmail address on one account.
 - [Gmail temp mail](https://projects.halit.org/temp-mail-plus-api/blog/gmail-temp-mail): plus addressing and dot aliases compared with a disposable inbox
 - [How free disposable email services work](https://projects.halit.org/temp-mail-plus-api/blog/free-disposable-email): domains, MX records, mailbox lifetimes and public inboxes
 - [Detect disposable email domains in Node.js](https://projects.halit.org/temp-mail-plus-api/blog/detect-disposable-email-domains): deriving the domain from an address and matching a blocklist with parent domains
