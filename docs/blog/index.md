@@ -56,6 +56,10 @@ Convert JSON to an x-www-form-urlencoded body and back, and copy the request for
 
 Email validation in JavaScript with the regex browsers use for type=email, tested on real inputs, plus why a format check never proves the address exists.
 
+## [HTTP 401 Unauthorized: find the reason and fix it](/blog/401-error)
+
+A 401 error means the server doesn't accept your login or token. Paste your curl command or header to find the reason, such as an expired or empty token.
+
 ## [HTTP 409 Conflict: find what clashed, then fix it](/blog/409-error)
 
 A 409 error means your request clashes with something the server already has. What to do as a visitor, and how to find and fix the conflict in an API.
