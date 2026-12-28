@@ -149,7 +149,7 @@ export default defineConfig({
             { text: 'encodeURIComponent', link: '/blog/encodeuricomponent' },
             { text: 'URLSearchParams', link: '/blog/urlsearchparams' },
             { text: 'x-www-form-urlencoded', link: '/blog/x-www-form-urlencoded' },
-            { text: 'Email validation in JavaScript', link: '/blog/email-validation-javascript' },
+            { text: 'Email regex checker', link: '/blog/email-validation-javascript' },
             { text: '401 error', link: '/blog/401-error' },
             { text: '409 error', link: '/blog/409-error' },
             { text: 'Axios timeout', link: '/blog/axios-timeout' },

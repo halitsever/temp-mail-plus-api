@@ -1,18 +1,60 @@
 ---
-title: "Email Validation in JavaScript: Regex and type=email"
+title: "Email Regex for JavaScript, With a Checker to Test It"
 titleTemplate: false
-description: "Email validation in JavaScript with the regex browsers use for type=email, tested on real inputs, plus why a format check never proves the address exists."
-headline: "Checking an email address in JavaScript, and where to stop"
+description: "Test an email regex on real addresses, see why each one passes or fails, and find out if the pattern can freeze. With code for JavaScript, Python and PHP."
+headline: "Email regex for JavaScript, with a checker"
 date: "2026-11-28"
+updated: "2026-12-28"
 keyword: "email validation in javascript"
 faq: [{"q": "What regex should I use to validate an email in JavaScript?", "a": "The one browsers use for input type=email is a good default, because users already see it on every form. MDN prints it on its input email page. It accepts dev+signup@mailto.plus and rejects addresses with spaces or a missing domain."}, {"q": "Does a regex check that the email exists?", "a": "No. MDN notes that format validation does not ensure the address exists or belongs to the user. Only sending a mail with a link or code proves that."}, {"q": "Is client-side email validation enough?", "a": "No. MDN says users can change the HTML, so the server must check the address again whenever it matters."}]
 ---
 
-# Checking an email address in JavaScript, and where to stop
+# Email regex for JavaScript, with a checker
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time>, updated <time datetime="2026-12-28">28 December 2026</time></p>
 
-<p class="lead">Most email validation in JavaScript is one regular expression. The useful question is which one, and what it should not try to do. This post uses the pattern the HTML standard defines for input type=email, runs it on a set of tricky inputs, and compares it with the much looser check in this project's client.</p>
+<p class="lead">This is the email regex that browsers use, with one change: the domain needs a dot. Copy it, or test your own pattern below.</p>
+
+```js
+const EMAIL = /^[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+$/i;
+
+EMAIL.test('anna@example.com'); // true
+```
+
+<EmailRegex />
+
+What you type stays in your browser.
+
+## The same regex in Python and PHP
+
+Python needs `fullmatch`, and `re.ASCII` so that `\w` means the same as in JavaScript:
+
+```python
+import re
+
+EMAIL = re.compile(r"[\w.!#$%&'*+/=?^`{|}~-]+@[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?)+", re.I | re.A)
+ok = EMAIL.fullmatch(address) is not None
+```
+
+In PHP, use the check that is already there:
+
+```php
+$ok = filter_var($address, FILTER_VALIDATE_EMAIL) !== false;
+```
+
+We ran 18 addresses through all three. Python and JavaScript agreed on every one. PHP differed on two: it refuses two dots in a row before the @, and it accepts a name in quotes such as `"anna"@example.com`.
+
+## When an email regex freezes your page
+
+Some patterns try the same letters in thousands of ways before they give up. This one looks harmless:
+
+```txt
+/^([a-z0-9]+)*@example\.com$/
+```
+
+Paste it into the box above. With 40 letters and no @, it kept Chrome 159 busy for more than 4 seconds, and every extra letter roughly doubles the time. On a server, one visitor could stop everything with that.
+
+The cause is a repeat inside a repeat, here `(...+)*`. Write `[a-z0-9]+` without the outer group, and refuse very long input before the pattern runs.
 
 ## The pattern browsers use
 
@@ -28,7 +70,7 @@ In words: a local part of letters, digits and most ASCII punctuation (including 
 
 ## Tested on tricky inputs
 
-These results come from running the pattern in Node.js 22. The last column is the check this project's client does, covered below.
+These results come from running the browser pattern, without the extra dot rule, in Node.js 22. The last column is the check this project's client does, covered below.
 
 | Input | Regex | Client |
 | --- | --- | --- |
@@ -47,7 +89,7 @@ These results come from running the pattern in Node.js 22. The last column is th
 
 Three things stand out. The pattern does not require a dot in the domain, so `user@localhost` passes. It rejects internationalized domains written in Unicode, which MDN lists as a known issue in the specification. And it allows `+`, so plus addressing works, which matters if you have read the [Gmail temp mail post](/blog/gmail-temp-mail).
 
-If you need a dot in the domain, add your own rule on top rather than writing a new regex from scratch.
+If you need a dot in the domain, change the last `*` to `+`. That is the only difference to the pattern at the top.
 
 ## Use the browser when you have a form
 

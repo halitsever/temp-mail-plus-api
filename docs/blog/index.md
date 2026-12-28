@@ -56,9 +56,9 @@ How URLSearchParams builds and parses query strings in JavaScript and Node.js: a
 
 Convert JSON to an x-www-form-urlencoded body and back, and copy the request for curl, fetch, axios, Python or PHP. With the format explained by example.
 
-## [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
+## [Email regex for JavaScript, with a checker](/blog/email-validation-javascript)
 
-Email validation in JavaScript with the regex browsers use for type=email, tested on real inputs, plus why a format check never proves the address exists.
+Test an email regex on real addresses, see why each one passes or fails, and find out if the pattern can freeze. With code for JavaScript, Python and PHP.
 
 ## [HTTP 401 Unauthorized: find the reason and fix it](/blog/401-error)
 
