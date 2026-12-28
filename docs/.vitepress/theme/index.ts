@@ -11,6 +11,7 @@ import SiteFooter from './SiteFooter.vue'
 import FormBody from './FormBody.vue'
 import AuthCheck from './AuthCheck.vue'
 import GmailAlias from './GmailAlias.vue'
+import EmailRegex from './EmailRegex.vue'
 
 export default {
   extends: DefaultTheme,
@@ -21,5 +22,6 @@ export default {
     app.component('FormBody', FormBody)
     app.component('AuthCheck', AuthCheck)
     app.component('GmailAlias', GmailAlias)
+    app.component('EmailRegex', EmailRegex)
   },
 } satisfies Theme

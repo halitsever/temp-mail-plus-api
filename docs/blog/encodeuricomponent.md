@@ -128,5 +128,5 @@ In a query string parsed as application/x-www-form-urlencoded, + means a space. 
 
 - [Building and parsing query strings with URLSearchParams](/blog/urlsearchparams)
 - [application/x-www-form-urlencoded converter and examples](/blog/x-www-form-urlencoded)
-- [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
+- [Email regex for JavaScript, with a checker](/blog/email-validation-javascript)
 - [All posts](/blog/)

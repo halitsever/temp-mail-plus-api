@@ -98,6 +98,6 @@ Sources: Google's pages on [address variations and filters](https://support.goog
 ## Related posts
 
 - [Gmail temp mail: plus aliases, dots or a separate inbox](/blog/gmail-temp-mail)
-- [Checking an email address in JavaScript, and where to stop](/blog/email-validation-javascript)
+- [Email regex for JavaScript, with a checker](/blog/email-validation-javascript)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
 - [All posts](/blog/)
