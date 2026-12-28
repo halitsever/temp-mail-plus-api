@@ -12,6 +12,7 @@ import FormBody from './FormBody.vue'
 import AuthCheck from './AuthCheck.vue'
 import GmailAlias from './GmailAlias.vue'
 import EmailRegex from './EmailRegex.vue'
+import ErrorBody from './ErrorBody.vue'
 
 export default {
   extends: DefaultTheme,
@@ -23,5 +24,6 @@ export default {
     app.component('AuthCheck', AuthCheck)
     app.component('GmailAlias', GmailAlias)
     app.component('EmailRegex', EmailRegex)
+    app.component('ErrorBody', ErrorBody)
   },
 } satisfies Theme

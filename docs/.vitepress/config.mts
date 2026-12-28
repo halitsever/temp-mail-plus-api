@@ -151,6 +151,7 @@ export default defineConfig({
             { text: 'x-www-form-urlencoded', link: '/blog/x-www-form-urlencoded' },
             { text: 'Email regex checker', link: '/blog/email-validation-javascript' },
             { text: '401 error', link: '/blog/401-error' },
+            { text: '422 error', link: '/blog/422-error' },
             { text: '409 error', link: '/blog/409-error' },
             { text: 'Axios timeout', link: '/blog/axios-timeout' },
             { text: 'Sec-CH-UA header', link: '/blog/sec-ch-ua' },

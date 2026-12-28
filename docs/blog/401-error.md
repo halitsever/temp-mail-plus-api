@@ -136,4 +136,5 @@ The check runs in your browser and sends nothing. Treat a token like a password 
 - [HTTP 409 Conflict: find what clashed, then fix it](/blog/409-error)
 - [Setting a timeout in axios and handling the error](/blog/axios-timeout)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
+- [422 error: see which field is wrong](/blog/422-error)
 - [All posts](/blog/)
