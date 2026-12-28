@@ -16,7 +16,7 @@ faq: [{"q": "Can Gmail create a temporary email address?", "a": "Not a separate 
 
 ## Plus addressing: one inbox, many addresses
 
-Gmail Help describes aliases as a way to sort mail: you add a plus sign and a word after your username, and the mail still reaches you. Its example is `janedoe+school@gmail.com`, which is delivered to `janedoe@gmail.com` ([Gmail Help, "Use Gmail aliases"](https://support.google.com/mail/answer/12096?hl=en)).
+You add a plus sign and a word after your username, and the mail still reaches you. Google describes it as a [variation of your email address](https://support.google.com/a/users/answer/9282734?hl=en#email-address-variation). To make one, send from it or filter it, see the [Gmail alias guide](/blog/gmail-alias).
 
 So `you+newsletter@gmail.com`, `you+shop@gmail.com` and `you+test1@gmail.com` all land in the same inbox. There is nothing to create or delete. You can make a Gmail filter on the `To` address and send everything for one tag to a label, to the archive or to the trash.
 
@@ -104,6 +104,7 @@ A plus alias is as safe as your Gmail account, because the mail arrives in your 
 
 ## Related posts
 
+- [Gmail alias: make one in a second and send from it](/blog/gmail-alias)
 - [How free disposable email services work](/blog/free-disposable-email)
 - [Temp Mail Plus explained: the service and its web API](/blog/what-is-temp-mail-plus)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)

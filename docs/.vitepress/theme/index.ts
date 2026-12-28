@@ -10,6 +10,7 @@ import Landing from './Landing.vue'
 import SiteFooter from './SiteFooter.vue'
 import FormBody from './FormBody.vue'
 import AuthCheck from './AuthCheck.vue'
+import GmailAlias from './GmailAlias.vue'
 
 export default {
   extends: DefaultTheme,
@@ -19,5 +20,6 @@ export default {
     app.component('Landing', Landing)
     app.component('FormBody', FormBody)
     app.component('AuthCheck', AuthCheck)
+    app.component('GmailAlias', GmailAlias)
   },
 } satisfies Theme

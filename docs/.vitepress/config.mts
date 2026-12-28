@@ -137,6 +137,7 @@ export default defineConfig({
           text: 'Blog',
           items: [
             { text: 'All posts', link: '/blog/' },
+            { text: 'Gmail alias', link: '/blog/gmail-alias' },
             { text: 'Gmail temp mail', link: '/blog/gmail-temp-mail' },
             { text: 'How disposable email works', link: '/blog/free-disposable-email' },
             { text: 'Detect disposable domains', link: '/blog/detect-disposable-email-domains' },
