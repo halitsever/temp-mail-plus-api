@@ -64,6 +64,10 @@ Test an email regex on real addresses, see why each one passes or fails, and fin
 
 A 401 error means the server doesn't accept your login or token. Paste your curl command or header to find the reason, such as an expired or empty token.
 
+## [HTTP 302: what the code means, and what happens to a POST](/blog/http-302)
+
+HTTP 302 sends the browser to another address for now. See when to use 301, 303, 307 or 308 instead, and why curl can send your POST without its data.
+
 ## [422 error: see which field is wrong](/blog/422-error)
 
 A 422 error means the server read your data but refused a value in it. Paste the answer to see each field and what to send, or fix it as a visitor.

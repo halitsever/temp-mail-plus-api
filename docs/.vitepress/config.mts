@@ -150,6 +150,7 @@ export default defineConfig({
             { text: 'URLSearchParams', link: '/blog/urlsearchparams' },
             { text: 'x-www-form-urlencoded', link: '/blog/x-www-form-urlencoded' },
             { text: 'Email regex checker', link: '/blog/email-validation-javascript' },
+            { text: 'HTTP 302', link: '/blog/http-302' },
             { text: '401 error', link: '/blog/401-error' },
             { text: '422 error', link: '/blog/422-error' },
             { text: '409 error', link: '/blog/409-error' },

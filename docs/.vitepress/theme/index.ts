@@ -13,6 +13,7 @@ import AuthCheck from './AuthCheck.vue'
 import GmailAlias from './GmailAlias.vue'
 import EmailRegex from './EmailRegex.vue'
 import ErrorBody from './ErrorBody.vue'
+import RedirectPick from './RedirectPick.vue'
 
 export default {
   extends: DefaultTheme,
@@ -25,5 +26,6 @@ export default {
     app.component('GmailAlias', GmailAlias)
     app.component('EmailRegex', EmailRegex)
     app.component('ErrorBody', ErrorBody)
+    app.component('RedirectPick', RedirectPick)
   },
 } satisfies Theme
