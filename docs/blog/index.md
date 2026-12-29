@@ -68,6 +68,10 @@ Test an email regex on real addresses, see why each one passes or fails, and fin
 
 A 401 error means the server doesn't accept your login or token. Paste your curl command or header to find the reason, such as an expired or empty token.
 
+## [413 error: the upload is too large, and where the limit is](/blog/413-error)
+
+The setting for nginx, Apache, PHP, Express, Caddy and IIS, the fixed limits of Cloudflare, Vercel and Lambda, and why PHP answers 200.
+
 ## [HTTP 302: what the code means, and what happens to a POST](/blog/http-302)
 
 HTTP 302 sends the browser to another address for now. See when to use 301, 303, 307 or 308 instead, and why curl can send your POST without its data.

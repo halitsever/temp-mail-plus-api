@@ -14,6 +14,7 @@ import GmailAlias from './GmailAlias.vue'
 import EmailRegex from './EmailRegex.vue'
 import ErrorBody from './ErrorBody.vue'
 import RedirectPick from './RedirectPick.vue'
+import SizeLimit from './SizeLimit.vue'
 import RegexEscape from './RegexEscape.vue'
 
 export default {
@@ -28,6 +29,7 @@ export default {
     app.component('EmailRegex', EmailRegex)
     app.component('ErrorBody', ErrorBody)
     app.component('RedirectPick', RedirectPick)
+    app.component('SizeLimit', SizeLimit)
     app.component('RegexEscape', RegexEscape)
   },
 } satisfies Theme
