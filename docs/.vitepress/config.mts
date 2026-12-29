@@ -149,6 +149,7 @@ export default defineConfig({
             { text: 'encodeURIComponent', link: '/blog/encodeuricomponent' },
             { text: 'URLSearchParams', link: '/blog/urlsearchparams' },
             { text: 'x-www-form-urlencoded', link: '/blog/x-www-form-urlencoded' },
+            { text: 'Regex special characters', link: '/blog/regex-special-characters' },
             { text: 'Email regex checker', link: '/blog/email-validation-javascript' },
             { text: 'HTTP 302', link: '/blog/http-302' },
             { text: '401 error', link: '/blog/401-error' },

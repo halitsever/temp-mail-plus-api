@@ -56,6 +56,10 @@ How URLSearchParams builds and parses query strings in JavaScript and Node.js: a
 
 Convert JSON to an x-www-form-urlencoded body and back, and copy the request for curl, fetch, axios, Python or PHP. With the format explained by example.
 
+## [Regex special characters, and how to escape them](/blog/regex-special-characters)
+
+The 14 regex special characters and what each one does. Type a text to get it escaped for JavaScript, Python, PHP, Java, C#, grep or sed, ready to copy.
+
 ## [Email regex for JavaScript, with a checker](/blog/email-validation-javascript)
 
 Test an email regex on real addresses, see why each one passes or fails, and find out if the pattern can freeze. With code for JavaScript, Python and PHP.

@@ -139,6 +139,7 @@ No. MDN says users can change the HTML, so the server must check the address aga
 
 ## Related posts
 
+- [Regex special characters, and how to escape them](/blog/regex-special-characters)
 - [How to detect disposable email domains in Node.js](/blog/detect-disposable-email-domains)
 - [What encodeURIComponent escapes, and the bug it prevents](/blog/encodeuricomponent)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
