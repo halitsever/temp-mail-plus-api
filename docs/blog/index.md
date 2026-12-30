@@ -26,7 +26,7 @@ Derive the domain from an email address in Node.js, match it and its parent doma
 
 ## [Mailinator alternatives for testing signup emails](/blog/mailinator-alternatives)
 
-Mailinator alternatives for developers and QA: Mailtrap, MailSlurp, Mailosaur, Ethereal, Mail.tm, Maildrop and tempmail.plus, from each vendor's own site.
+11 Mailinator alternatives by what you need: a quick throwaway address, a private inbox, a free API, or a tool that catches your app's mail. Limits checked.
 
 ## [temp-mail.org API compared with the Temp Mail Plus client](/blog/temp-mail-org-api)
 

@@ -16,6 +16,7 @@ import ErrorBody from './ErrorBody.vue'
 import RedirectPick from './RedirectPick.vue'
 import SizeLimit from './SizeLimit.vue'
 import RegexEscape from './RegexEscape.vue'
+import InboxPick from './InboxPick.vue'
 
 export default {
   extends: DefaultTheme,
@@ -31,5 +32,6 @@ export default {
     app.component('RedirectPick', RedirectPick)
     app.component('SizeLimit', SizeLimit)
     app.component('RegexEscape', RegexEscape)
+    app.component('InboxPick', InboxPick)
   },
 } satisfies Theme
