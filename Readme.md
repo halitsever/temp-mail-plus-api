@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="https://i.ibb.co/j9FFpf8p/image.png" height="80" width="80" alt="Temp Mail Plus API logo"/>
-</br>
-<img src="https://halitsever-api.vercel.app/api/repo-title?title=Temp+Mail+Plus+API">
+<img src="assets/readme-banner.webp" width="100%" alt="Temp Mail Plus API: unofficial temp mail API client for Node.js"/>
 
 <p align="center">
 Unofficial Temp Mail Plus API client for Node.js and TypeScript.<br>
