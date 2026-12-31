@@ -1,11 +1,12 @@
 ---
-title: FAQ and limits
-description: What temp-mail-plus-api can and cannot do. Unofficial status, what can break, supported disposable email domains, privacy of inboxes and error handling.
+title: "tempmail.plus API: Unofficial Client FAQ, Domains, Limits"
+titleTemplate: false
+description: "Is there an official tempmail.plus API? Its site names none. What this free Node.js client can do, the eight domains, who can read an inbox, and what breaks."
 ---
 
-# FAQ and limits
+# tempmail.plus API client: FAQ and limits
 
-Short answers about what this client is, what it depends on and where it stops.
+Short answers about this unofficial Node.js client for tempmail.plus: what it can do, what it depends on and where it stops. Looking for the inbox itself? That is at [tempmail.plus](https://tempmail.plus/en/). For its PIN code and settings, read [Temp Mail Plus explained](/blog/what-is-temp-mail-plus).
 
 ## Is this an official Temp Mail Plus API?
 
@@ -53,11 +54,11 @@ A named import, `import { TEMP_MAIL_DOMAINS } from "temp-mail-plus-api"`, also w
 
 ## Are the inboxes private?
 
-No. The client reads an inbox with only the address, and so can anyone else who knows it. Use these inboxes for throwaway and test mail. Do not send passwords, personal data or anything you would mind a stranger reading.
+Not by default. The client reads an inbox with only the address, and so can anyone else who knows it. On the website you can [set a PIN code](/blog/what-is-temp-mail-plus#set-a-pin-code). The client does not send a PIN when it reads an inbox, so leave test inboxes without one. Use these inboxes for throwaway and test mail. Do not send passwords, personal data or anything you would mind a stranger reading.
 
 ## Can it send email?
 
-No. The client reads and deletes. It has no method for sending.
+No. The client reads and deletes. It has no method for sending. The website can write mail, but only to addresses of the service itself.
 
 ## Can I download attachments?
 
@@ -69,7 +70,7 @@ There is no built-in wait, webhook or stream. Call `fetchInbox` in a loop. The [
 
 ## How long does an address or a mail live?
 
-The repository does not say, and the client has no call that reports it. Retention is decided by tempmail.plus. Read a mail soon after it arrives and do not treat an inbox as storage.
+tempmail.plus decides that, not the client. Its settings offer 10 minutes, 60 minutes, 2 days or 7 days, and messages are deleted after the time you pick. The client cannot read or change this setting, so read a mail soon after it arrives.
 
 ## Is there a rate limit?
 
