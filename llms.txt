@@ -14,7 +14,7 @@ Install with `npm install temp-mail-plus-api`. The package is CommonJS: use `con
 - [Detect disposable email domains in Node.js](https://projects.halit.org/temp-mail-plus-api/blog/detect-disposable-email-domains): deriving the domain from an address and matching a blocklist with parent domains
 - [Mailinator alternatives for testing](https://projects.halit.org/temp-mail-plus-api/blog/mailinator-alternatives): capture tools and receiving inboxes, from each vendor's site
 - [temp-mail.org API compared](https://projects.halit.org/temp-mail-plus-api/blog/temp-mail-org-api): the RapidAPI temp-mail.org API next to this unofficial client
-- [What is Temp Mail Plus](https://projects.halit.org/temp-mail-plus-api/blog/what-is-temp-mail-plus): the service as its own site describes it and how the client reads it
+- [What is Temp Mail Plus](https://projects.halit.org/temp-mail-plus-api/blog/what-is-temp-mail-plus): PIN code, domains such as mailto.plus, mail lifetime, secret address, and how the client reads an inbox
 - [Python vs Node.js](https://projects.halit.org/temp-mail-plus-api/blog/temp-mail-api-python): the same three tempmail.plus requests from Python and Node.js
 - [Test a signup email flow end to end](https://projects.halit.org/temp-mail-plus-api/blog/test-signup-email-flow): a Playwright test with expect.poll and the confirmation link
 - [README](https://github.com/halitsever/temp-mail-plus-api/blob/main/Readme.md): install, generating addresses, fetching the inbox, reading and deleting mails, timeout option

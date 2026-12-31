@@ -34,7 +34,7 @@ How the temp-mail.org API on RapidAPI works, with keys, plans and MD5 inbox look
 
 ## [Temp Mail Plus explained: the service and its web API](/blog/what-is-temp-mail-plus)
 
-What Temp Mail Plus (tempmail.plus) offers according to its own site: domains, mailbox lifetimes, PIN protection, and how an unofficial Node.js client reads it.
+How tempmail.plus works: set a PIN code, which domains such as mailto.plus belong to it, when mail is deleted, and what its secret address is for.
 
 ## [Calling the Temp Mail Plus endpoints from Python and Node.js](/blog/temp-mail-api-python)
 
