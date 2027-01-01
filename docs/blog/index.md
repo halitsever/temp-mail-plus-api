@@ -84,9 +84,9 @@ A 422 error means the server read your data but refused a value in it. Paste the
 
 A 409 error means your request clashes with something the server already has. What to do as a visitor, and how to find and fix the conflict in an API.
 
-## [Setting a timeout in axios and handling the error](/blog/axios-timeout)
+## [Axios timeout: the default, the setting and the error](/blog/axios-timeout)
 
-The axios default timeout is 0, so a request can wait forever. Set it globally, per instance or per request, catch ECONNABORTED, and see what it does not cover.
+The axios default timeout is 0, so a request can wait forever. Build the code for Node.js or the browser, with a total limit, retries and the right error check.
 
 ## [The Sec-CH-UA header explained, with real browser values](/blog/sec-ch-ua)
 
