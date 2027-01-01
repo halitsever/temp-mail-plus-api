@@ -17,6 +17,7 @@ import RedirectPick from './RedirectPick.vue'
 import SizeLimit from './SizeLimit.vue'
 import RegexEscape from './RegexEscape.vue'
 import InboxPick from './InboxPick.vue'
+import AxiosTimeout from './AxiosTimeout.vue'
 
 export default {
   extends: DefaultTheme,
@@ -33,5 +34,6 @@ export default {
     app.component('SizeLimit', SizeLimit)
     app.component('RegexEscape', RegexEscape)
     app.component('InboxPick', InboxPick)
+    app.component('AxiosTimeout', AxiosTimeout)
   },
 } satisfies Theme
