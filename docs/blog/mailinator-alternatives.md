@@ -97,6 +97,6 @@ Use a capture tool when your own code sends the mail. Use a real inbox when a th
 ## Related posts
 
 - [How free disposable email services work](/blog/free-disposable-email)
-- [temp-mail.org API compared with the Temp Mail Plus client](/blog/temp-mail-org-api)
+- [How to call the temp-mail.org API](/blog/temp-mail-org-api)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
 - [All posts](/blog/)
