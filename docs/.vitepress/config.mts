@@ -142,7 +142,7 @@ export default defineConfig({
             { text: 'How disposable email works', link: '/blog/free-disposable-email' },
             { text: 'Detect disposable domains', link: '/blog/detect-disposable-email-domains' },
             { text: 'Mailinator alternatives', link: '/blog/mailinator-alternatives' },
-            { text: 'temp-mail.org API compared', link: '/blog/temp-mail-org-api' },
+            { text: 'temp-mail.org API', link: '/blog/temp-mail-org-api' },
             { text: 'What is Temp Mail Plus?', link: '/blog/what-is-temp-mail-plus' },
             { text: 'Python vs Node.js', link: '/blog/temp-mail-api-python' },
             { text: 'Test a signup email flow', link: '/blog/test-signup-email-flow' },

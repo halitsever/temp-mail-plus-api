@@ -28,9 +28,9 @@ Derive the domain from an email address in Node.js, match it and its parent doma
 
 11 Mailinator alternatives by what you need: a quick throwaway address, a private inbox, a free API, or a tool that catches your app's mail. Limits checked.
 
-## [temp-mail.org API compared with the Temp Mail Plus client](/blog/temp-mail-org-api)
+## [How to call the temp-mail.org API](/blog/temp-mail-org-api)
 
-How the temp-mail.org API on RapidAPI works, with keys, plans and MD5 inbox lookups, compared with reading tempmail.plus through an unofficial Node.js client.
+Type an address and get its MD5 hash and a ready request for the temp-mail.org API in curl, Node.js or Python. With plans, endpoints and common errors.
 
 ## [Temp Mail Plus explained: the service and its web API](/blog/what-is-temp-mail-plus)
 

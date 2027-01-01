@@ -90,7 +90,7 @@ await tempMail.deleteMailById(mail.mail_id);        // DELETE /mails/<id>
 - **Inboxes are public unless protected.** Treat everything sent to them as readable by others.
 - **Use the real site for anything manual.** Go to [tempmail.plus](https://tempmail.plus/en/) to read mail by hand, set a PIN or choose a lifetime.
 
-For a comparison with the official API sold by a different service, read [temp-mail.org API compared with the Temp Mail Plus client](/blog/temp-mail-org-api).
+For the official API of a different service, read [How to call the temp-mail.org API](/blog/temp-mail-org-api).
 
 ## FAQ
 
@@ -118,6 +118,6 @@ You choose 10 minutes, 60 minutes, 2 days or 7 days in the settings, and message
 
 - [Gmail temp mail: plus aliases, dots or a separate inbox](/blog/gmail-temp-mail)
 - [How free disposable email services work](/blog/free-disposable-email)
-- [temp-mail.org API compared with the Temp Mail Plus client](/blog/temp-mail-org-api)
+- [How to call the temp-mail.org API](/blog/temp-mail-org-api)
 - [What encodeURIComponent escapes, and the bug it prevents](/blog/encodeuricomponent)
 - [All posts](/blog/)

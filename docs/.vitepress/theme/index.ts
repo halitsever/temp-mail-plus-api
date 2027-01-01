@@ -18,6 +18,7 @@ import SizeLimit from './SizeLimit.vue'
 import RegexEscape from './RegexEscape.vue'
 import InboxPick from './InboxPick.vue'
 import AxiosTimeout from './AxiosTimeout.vue'
+import InboxRequest from './InboxRequest.vue'
 
 export default {
   extends: DefaultTheme,
@@ -35,5 +36,6 @@ export default {
     app.component('RegexEscape', RegexEscape)
     app.component('InboxPick', InboxPick)
     app.component('AxiosTimeout', AxiosTimeout)
+    app.component('InboxRequest', InboxRequest)
   },
 } satisfies Theme
