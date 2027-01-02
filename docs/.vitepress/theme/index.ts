@@ -20,6 +20,7 @@ import InboxPick from './InboxPick.vue'
 import AxiosTimeout from './AxiosTimeout.vue'
 import InboxRequest from './InboxRequest.vue'
 import RateLimit from './RateLimit.vue'
+import UrlEncode from './UrlEncode.vue'
 
 export default {
   extends: DefaultTheme,
@@ -39,5 +40,6 @@ export default {
     app.component('AxiosTimeout', AxiosTimeout)
     app.component('InboxRequest', InboxRequest)
     app.component('RateLimit', RateLimit)
+    app.component('UrlEncode', UrlEncode)
   },
 } satisfies Theme

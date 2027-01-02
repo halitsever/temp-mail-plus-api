@@ -1,18 +1,21 @@
 ---
-title: "encodeURIComponent: Encode Query Values in JavaScript"
+title: "encodeURIComponent: Encode and Decode a Value Online"
 titleTemplate: false
-description: "What encodeURIComponent escapes and what it leaves alone, how it differs from encodeURI, and how a plus sign in an email address breaks an unencoded query."
+description: "Encode or decode a value with encodeURIComponent and see what the server reads without it. With encodeURI, Python, PHP and Power Automate equivalents."
 headline: "What encodeURIComponent escapes, and the bug it prevents"
 date: "2026-11-28"
+updated: "2027-01-02"
 keyword: "encodeuricomponent"
-faq: [{"q": "What does encodeURIComponent not encode?", "a": "MDN lists the characters it leaves alone: A to Z, a to z, 0 to 9 and - _ . ! ~ * ' ( ). Everything else is percent-encoded as UTF-8."}, {"q": "What is the difference between encodeURI and encodeURIComponent?", "a": "encodeURI is for a whole URL, so it keeps characters such as ? & = / and + that give a URL its structure. encodeURIComponent is for one piece, such as a query value, and escapes those characters too."}, {"q": "Why does a plus sign turn into a space?", "a": "In a query string parsed as application/x-www-form-urlencoded, + means a space. Send a literal plus as %2B, which encodeURIComponent produces."}]
+faq: [{"q": "What does encodeURIComponent not encode?", "a": "MDN lists the characters it leaves alone: A to Z, a to z, 0 to 9 and - _ . ! ~ * ' ( ). Everything else is percent-encoded as UTF-8."}, {"q": "What is the difference between encodeURI and encodeURIComponent?", "a": "encodeURI is for a whole URL, so it keeps characters such as ? & = / and + that give a URL its structure. encodeURIComponent is for one piece, such as a query value, and escapes those characters too."}, {"q": "Why does a plus sign turn into a space?", "a": "In a query string parsed as application/x-www-form-urlencoded, + means a space. Send a literal plus as %2B, which encodeURIComponent produces."}, {"q": "How do I undo encodeURIComponent?", "a": "Call decodeURIComponent(). It leaves a plus sign as it is, so for form data or a query string read the value with URLSearchParams, which turns + into a space."}]
 ---
 
 # What encodeURIComponent escapes, and the bug it prevents
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-02">2 January 2027</time></p>
 
-<p class="lead">encodeURIComponent turns a string into something you can drop into one part of a URL, such as a query value, without changing what the URL means. This post explains what it escapes, how it differs from encodeURI, and shows a real case from this project where leaving it out changes the email address the server sees.</p>
+<p class="lead">encodeURIComponent makes a text safe to put into one part of a web address, such as a search word after ?q=. Type a value to encode it, or switch to decoding. Nothing you type is sent anywhere.</p>
+
+<UrlEncode />
 
 ## What it escapes
 
@@ -46,6 +49,46 @@ encodeURI("https://x/mails?email=dev+signup@mailto.plus&x=a b");
 Only the space changed. The `+` and the `&` inside the value survive, and that is exactly the problem when the value comes from a user.
 
 The rule that follows: build the URL yourself and run `encodeURIComponent` on each value you insert. Use `encodeURI` only on a full URL you did not assemble and cannot take apart.
+
+## Decoding, and the "URI malformed" error
+
+`decodeURIComponent()` turns the codes back into text:
+
+```js
+decodeURIComponent("salt%20%26%20pepper"); // 'salt & pepper'
+decodeURIComponent("a+b");                 // 'a+b', the plus stays
+decodeURIComponent("50%");                 // URIError: URI malformed
+decodeURIComponent("%E9");                 // URIError: URI malformed
+```
+
+The third line fails because a `%` must be followed by two hex digits. The fourth is an é from an older encoding, Latin-1, while JavaScript expects UTF-8, where é is `%C3%A9`.
+
+If a decoded value still shows `%20`, it was encoded twice: `encodeURIComponent("%20")` gives `%2520`. This often happens when you encode a value and then hand it to axios or URLSearchParams, which encode it again.
+
+## What happens with undefined, null and arrays
+
+The function turns whatever it gets into text first, without a warning:
+
+| You pass | You get |
+| --- | --- |
+| `undefined` | `undefined` |
+| `null` | `null` |
+| `[1, 2]` | `1%2C2` |
+| `{ a: 1 }` | `%5Bobject%20Object%5D` |
+
+So `?q=undefined` in your server log usually means a missing variable. For an object, encode `JSON.stringify(value)`.
+
+## encodeURIComponent in Python, PHP and Power Automate
+
+| Where | Same job |
+| --- | --- |
+| Python | `urllib.parse.quote(s, safe="")` |
+| PHP | `rawurlencode($s)` |
+| Power Automate | `uriComponent(s)` |
+
+In Python, leave out `safe=""` and the `/` stays as it is. Python and PHP also escape `! ' ( ) *`, which JavaScript leaves alone. We ran both next to Node.js with the same text, and the rest of the output was identical.
+
+Power Automate has an `encodeUriComponent()` function too. [Microsoft's reference](https://learn.microsoft.com/en-us/azure/logic-apps/expression-functions-reference) says both work the same way and recommends `uriComponent()`.
 
 ## A real case: the inbox request in this client
 
@@ -106,7 +149,7 @@ function encodeRFC3986URIComponent(str) {
 }
 ```
 
-## When it throws
+## When encoding throws
 
 A lone surrogate, half of a UTF-16 pair, cannot be encoded as UTF-8. MDN documents a `URIError` for that case. In Node.js 22 the message reads `URIError: URI malformed`. Strings typed by people rarely contain one, but strings cut at a fixed length in the middle of an emoji can.
 
@@ -123,6 +166,10 @@ encodeURI is for a whole URL, so it keeps characters such as ? & = / and + that 
 ### Why does a plus sign turn into a space?
 
 In a query string parsed as application/x-www-form-urlencoded, + means a space. Send a literal plus as %2B, which encodeURIComponent produces.
+
+### How do I undo encodeURIComponent?
+
+Call `decodeURIComponent()`. It leaves a plus sign as it is, so for form data or a query string read the value with `URLSearchParams`, which turns `+` into a space.
 
 ## Related posts
 
