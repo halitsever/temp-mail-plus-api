@@ -138,5 +138,5 @@ The check runs in your browser and sends nothing. Treat a token like a password 
 - [Setting a timeout in axios and handling the error](/blog/axios-timeout)
 - [Test a signup email flow end to end](/blog/test-signup-email-flow)
 - [422 error: see which field is wrong](/blog/422-error)
-- [Retry-After: how long to wait after a 429](/blog/retry-after-header)
+- [x-ratelimit headers: what remaining and reset mean](/blog/x-ratelimit-headers)
 - [All posts](/blog/)

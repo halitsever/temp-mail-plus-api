@@ -116,5 +116,5 @@ Both are 413. The name was Request Entity Too Large, then Payload Too Large, and
 - [422 error: see which field is wrong](/blog/422-error)
 - [HTTP 302: what the code means, and what happens to a POST](/blog/http-302)
 - [503 error: the server is there, but not ready](https://projects.halit.org/nest-cloudflare-turnstile/blog/503-error.html)
-- [Retry-After: how long to wait after a 429](/blog/retry-after-header)
+- [x-ratelimit headers: what remaining and reset mean](/blog/x-ratelimit-headers)
 - [All posts](/blog/)

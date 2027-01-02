@@ -76,9 +76,9 @@ The setting for nginx, Apache, PHP, Express, Caddy and IIS, the fixed limits of 
 
 HTTP 302 sends the browser to another address for now. See when to use 301, 303, 307 or 308 instead, and why curl can send your POST without its data.
 
-## [Retry-After: how long to wait after a 429](/blog/retry-after-header)
+## [x-ratelimit headers: what remaining and reset mean](/blog/x-ratelimit-headers)
 
-Paste the headers of a 429 response and see when you can send again. Reads Retry-After and X-RateLimit headers from GitHub, OpenAI, Discord and others.
+Paste rate limit headers and see what is left and when the limit resets. What x-ratelimit-reset holds at GitHub, X, Discord, OpenRouter, OpenAI and Claude.
 
 ## [422 error: see which field is wrong](/blog/422-error)
 
