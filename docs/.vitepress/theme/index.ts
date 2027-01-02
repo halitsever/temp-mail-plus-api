@@ -19,7 +19,7 @@ import RegexEscape from './RegexEscape.vue'
 import InboxPick from './InboxPick.vue'
 import AxiosTimeout from './AxiosTimeout.vue'
 import InboxRequest from './InboxRequest.vue'
-import RetryAfter from './RetryAfter.vue'
+import RateLimit from './RateLimit.vue'
 
 export default {
   extends: DefaultTheme,
@@ -38,6 +38,6 @@ export default {
     app.component('InboxPick', InboxPick)
     app.component('AxiosTimeout', AxiosTimeout)
     app.component('InboxRequest', InboxRequest)
-    app.component('RetryAfter', RetryAfter)
+    app.component('RateLimit', RateLimit)
   },
 } satisfies Theme

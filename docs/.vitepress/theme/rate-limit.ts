@@ -1,6 +1,6 @@
 /** Reads rate limit headers and says how long to wait. Formats were read in the vendors' docs on 2 January 2027. */
 export interface Verdict {
-  state: 'wait' | 'go' | 'stop' | 'none' | 'empty'
+  state: 'wait' | 'full' | 'go' | 'stop' | 'none' | 'empty'
   seconds?: number
   until?: Date
   title: string
@@ -10,9 +10,9 @@ export interface Verdict {
 const SAMPLE_TIME = () => new Date()
 
 export const SAMPLES: { id: string, label: string, text: () => string }[] = [
-  { id: 'plain', label: 'Retry-After', text: () => 'HTTP/1.1 429 Too Many Requests\nRetry-After: 120' },
   { id: 'github', label: 'GitHub', text: () => `HTTP/2 403\nx-ratelimit-limit: 60\nx-ratelimit-remaining: 0\nx-ratelimit-reset: ${Math.floor(SAMPLE_TIME().getTime() / 1000) + 1500}` },
   { id: 'openai', label: 'OpenAI', text: () => 'HTTP/2 429\nx-ratelimit-remaining-requests: 59\nx-ratelimit-remaining-tokens: 0\nx-ratelimit-reset-requests: 1s\nx-ratelimit-reset-tokens: 6m0s' },
+  { id: 'plain', label: 'With Retry-After', text: () => 'HTTP/1.1 429 Too Many Requests\nx-ratelimit-remaining: 0\nx-ratelimit-reset: 3600\nRetry-After: 120' },
   { id: 'draft', label: 'RateLimit (new standard)', text: () => 'HTTP/2 429\nRateLimit-Policy: "default";q=100;w=60\nRateLimit: "default";r=0;t=30' },
 ]
 
@@ -92,6 +92,10 @@ export function read(text: string, clock = Date.now()): Verdict {
     return { state: 'go', title: 'No need to wait.', why: `${least.name.replace(/reset(-after)?/, 'remaining')} says ${least.left} left.` }
   }
   const pool = (empty.length ? empty : limits).sort((a, b) => b.seconds - a.seconds)
+  // OpenAI and Claude name the limit at the end or start of the header. Their value is when the whole limit is back, and OpenAI says not to plan a retry with it.
+  if (pool.length && /^(anthropic-|x-ratelimit-reset-(?!after$))/.test(pool[0].name) && pool[0].seconds > 0) {
+    return { state: 'full', seconds: pool[0].seconds, until: new Date(now + pool[0].seconds * 1000), title: `The whole limit is back in ${duration(pool[0].seconds)}.`, why: `From ${pool[0].name}. You can often send again sooner: follow Retry-After when it is there, otherwise wait 1 second, then 2, 4 and 8.` }
+  }
   if (pool.length) return wait(pool[0].seconds, `From ${pool[0].name}, sent as ${pool[0].kind}.${empty.length ? ' That limit is used up.' : ''}`)
 
   return { state: 'none', title: 'The server doesn\'t say how long.', why: 'Wait 1 second, then 2, 4 and 8. Stop after a few tries, because the limit may also be a used-up quota or an unpaid bill.' }

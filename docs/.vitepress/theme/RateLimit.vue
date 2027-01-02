@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { duration, read, SAMPLES } from './retry-after'
+import { duration, read, SAMPLES } from './rate-limit'
 
-const text = ref('HTTP/1.1 429 Too Many Requests\nRetry-After: 120')
+const text = ref('HTTP/2 403\nx-ratelimit-limit: 60\nx-ratelimit-remaining: 0\nx-ratelimit-reset: 1500')
 /** Moment of the paste. Relative waits count from here. */
 const pasted = ref(0)
 const now = ref(0)
 let timer: ReturnType<typeof setInterval> | undefined
 onMounted(() => {
+  text.value = SAMPLES[0].text()
   pasted.value = now.value = Date.now()
   timer = setInterval(() => { now.value = Date.now() }, 1000)
 })
@@ -36,8 +37,8 @@ function load(event: Event) {
       <p class="ra-title">{{ result.title }}</p>
       <p>{{ result.why }}</p>
     </div>
-    <p v-if="result.state === 'wait' && pasted" class="ra-clock">
-      <template v-if="left > 0">Free again at {{ clock }} your time, in {{ duration(left) }}.</template>
+    <p v-if="(result.state === 'wait' || result.state === 'full') && pasted" class="ra-clock">
+      <template v-if="left > 0">{{ result.state === 'full' ? 'Full again' : 'Free again' }} at {{ clock }} your time, in {{ duration(left) }}.</template>
       <template v-else>Time is up. You can send again.</template>
     </p>
     <p class="ra-note">Nothing you paste leaves this page.</p>
