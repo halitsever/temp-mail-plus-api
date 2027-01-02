@@ -153,6 +153,7 @@ export default defineConfig({
             { text: 'Email regex checker', link: '/blog/email-validation-javascript' },
             { text: '413 error', link: '/blog/413-error' },
             { text: 'HTTP 302', link: '/blog/http-302' },
+            { text: 'Retry-After header', link: '/blog/retry-after-header' },
             { text: '401 error', link: '/blog/401-error' },
             { text: '422 error', link: '/blog/422-error' },
             { text: '409 error', link: '/blog/409-error' },
