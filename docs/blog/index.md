@@ -46,7 +46,7 @@ A Playwright test that signs up with a fresh disposable address, polls the inbox
 
 ## [What encodeURIComponent escapes, and the bug it prevents](/blog/encodeuricomponent)
 
-What encodeURIComponent escapes and what it leaves alone, how it differs from encodeURI, and how a plus sign in an email address breaks an unencoded query.
+Encode or decode a value with encodeURIComponent and see what the server reads without it. With encodeURI, Python, PHP and Power Automate equivalents.
 
 ## [Building and parsing query strings with URLSearchParams](/blog/urlsearchparams)
 
