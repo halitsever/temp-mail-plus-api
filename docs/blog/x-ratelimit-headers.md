@@ -2,13 +2,13 @@
 title: "X-RateLimit Headers: What Remaining and Reset Mean"
 titleTemplate: false
 description: "Paste rate limit headers and see what is left and when the limit resets. What x-ratelimit-reset holds at GitHub, X, Discord, OpenRouter, OpenAI and Claude."
-headline: "x-ratelimit headers: what remaining and reset mean"
+headline: "How to read x-ratelimit headers"
 date: "2027-01-02"
 keyword: "x-ratelimit-remaining"
 faq: [{"q": "What does x-ratelimit-remaining mean?", "a": "The number of requests you have left in the current time window. At 0, the next request is refused until the time in the reset header."}, {"q": "Is x-ratelimit-reset a time or a number of seconds?", "a": "That depends on the API. GitHub sends a clock time in seconds since 1970, OpenRouter the same in milliseconds, and OpenAI a duration such as 6m0s."}, {"q": "Should I wait for x-ratelimit-reset or Retry-After?", "a": "Retry-After, when both are there. It says when you may try again. OpenAI says not to plan a retry with its reset headers, because they tell when the whole limit is back."}, {"q": "Why is x-ratelimit-remaining null in my browser code?", "a": "The browser hides it when the API is on another address. The API has to list the header in Access-Control-Expose-Headers."}]
 ---
 
-# x-ratelimit headers: what remaining and reset mean
+# How to read x-ratelimit headers
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2027-01-02">2 January 2027</time></p>
 
